@@ -15,11 +15,22 @@ export default function BackendStatus() {
       )}
       {state.status === 'success' && (
         <p>
-          <strong style={{ color: 'var(--emerald)' }}>{state.data.status}</strong>
+          <strong
+            style={{
+              color:
+                state.data.status === 'healthy'
+                  ? 'var(--emerald)'
+                  : 'var(--terracotta)',
+            }}
+          >
+            {state.data.status}
+          </strong>
           {' · '}
           <span className="mono">
             {state.data.application} {state.data.version}
           </span>
+          {' · Database: '}
+          <span className="mono">{state.data.database}</span>
         </p>
       )}
     </section>
