@@ -1,6 +1,6 @@
 import '@testing-library/jest-dom/vitest'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 
 import PhonologyPage from './PhonologyPage'
 import { usePhonology } from '../../hooks/usePhonology'
@@ -8,6 +8,13 @@ import { usePhonology } from '../../hooks/usePhonology'
 vi.mock('../../hooks/usePhonology', () => ({
   usePhonology: vi.fn(),
 }))
+
+const provenance = {
+  evidence_status: 'generalization' as const,
+  verification: 'unverified' as const,
+  sources: [],
+  notes: 'Needs source verification.',
+}
 
 const sound = {
   sound_id: 'msa-c-b',
@@ -23,12 +30,25 @@ const sound = {
   },
   realizations: [],
   explanation: 'Voiced bilabial stop.',
-  provenance: {
-    evidence_status: 'generalization' as const,
-    verification: 'unverified' as const,
-    sources: [],
-    notes: 'Needs source verification.',
+  provenance,
+  schema_version: '1',
+}
+
+const vowelSound = {
+  sound_id: 'msa-v-a_long',
+  kind: 'vowel' as const,
+  profile: 'msa' as const,
+  ipa: 'a\u02d0',
+  graphemes: ['\u0627'],
+  features: {
+    quality: 'a' as const,
+    length: 'long' as const,
+    height: 'low' as const,
+    backness: 'central' as const,
   },
+  realizations: [],
+  explanation: 'Long counterpart of /a/.',
+  provenance,
   schema_version: '1',
 }
 
@@ -86,6 +106,21 @@ const defaultHookState = {
   selectSound: vi.fn(),
   refreshInventory: vi.fn(),
   refreshFeatures: vi.fn(),
+
+  compareIds: [] as string[],
+  comparison: null,
+  comparisonStatus: 'idle' as const,
+  comparisonError: null,
+  toggleCompare: vi.fn(),
+  clearCompare: vi.fn(),
+  runCompare: vi.fn(),
+}
+
+function mockHook(overrides: Record<string, unknown> = {}) {
+  vi.mocked(usePhonology).mockReturnValue({
+    ...defaultHookState,
+    ...overrides,
+  } as unknown as ReturnType<typeof usePhonology>)
 }
 
 afterEach(() => {
@@ -95,10 +130,7 @@ afterEach(() => {
 describe('PhonologyPage', () => {
   beforeEach(() => {
     vi.clearAllMocks()
-
-    vi.mocked(usePhonology).mockReturnValue(
-      defaultHookState as unknown as ReturnType<typeof usePhonology>,
-    )
+    mockHook()
   })
 
   it('renders the page title', () => {
@@ -189,11 +221,7 @@ describe('PhonologyPage', () => {
   })
 
   it('displays the selected sound inspector', () => {
-    vi.mocked(usePhonology).mockReturnValue({
-      ...defaultHookState,
-      selectedSound: sound,
-      detailStatus: 'success',
-    } as unknown as ReturnType<typeof usePhonology>)
+    mockHook({ selectedSound: sound, detailStatus: 'success' })
 
     render(<PhonologyPage />)
 
@@ -203,31 +231,44 @@ describe('PhonologyPage', () => {
     expect(screen.getByText('Needs source verification.')).toBeInTheDocument()
   })
 
-  it('displays the vowel inventory warning', () => {
-    vi.mocked(usePhonology).mockReturnValue({
-      ...defaultHookState,
-      filters: { kind: 'vowel', profile: 'msa' },
-      inventory: {
-        ...inventory,
-        count: 0,
-        sounds: [],
-        warnings: ['The vowel inventory is not implemented yet.'],
-      },
-    } as unknown as ReturnType<typeof usePhonology>)
+  it('shows vowel cards and vowel filters instead of consonant filters', () => {
+    mockHook({
+      filters: { kind: 'vowel', profile: 'msa', include_realizations: false },
+      inventory: { ...inventory, sounds: [vowelSound] },
+    })
+
+    render(<PhonologyPage />)
+
+    expect(screen.getByText('/a\u02d0/')).toBeInTheDocument()
+    expect(screen.getByLabelText('Quality')).toBeInTheDocument()
+    expect(screen.getByLabelText('Length')).toBeInTheDocument()
+    expect(screen.queryByLabelText('Place')).not.toBeInTheDocument()
+    expect(
+      screen.queryByText('Vowel inventory not implemented'),
+    ).not.toBeInTheDocument()
+  })
+
+  it('shows vowel features in the inspector', () => {
+    mockHook({
+      filters: { kind: 'vowel', profile: 'msa', include_realizations: false },
+      selectedSound: vowelSound,
+      detailStatus: 'success',
+    })
 
     render(<PhonologyPage />)
 
     expect(
-      screen.getByText('Vowel inventory not implemented'),
+      screen.getByRole('heading', { name: 'msa-v-a_long' }),
     ).toBeInTheDocument()
+    expect(screen.getByText('long')).toBeInTheDocument()
+    expect(screen.getByText('Backness')).toBeInTheDocument()
   })
 
   it('displays an inventory error and retry control', () => {
-    vi.mocked(usePhonology).mockReturnValue({
-      ...defaultHookState,
+    mockHook({
       inventoryStatus: 'error',
       inventoryError: 'Backend unavailable',
-    } as unknown as ReturnType<typeof usePhonology>)
+    })
 
     render(<PhonologyPage />)
 
@@ -238,13 +279,104 @@ describe('PhonologyPage', () => {
   })
 
   it('displays an empty inventory state', () => {
-    vi.mocked(usePhonology).mockReturnValue({
-      ...defaultHookState,
-      inventory: { ...inventory, count: 0, sounds: [] },
-    } as unknown as ReturnType<typeof usePhonology>)
+    mockHook({ inventory: { ...inventory, count: 0, sounds: [] } })
 
     render(<PhonologyPage />)
 
     expect(screen.getByText('No matching sounds')).toBeInTheDocument()
+  })
+
+  it('adds a sound to the comparison', () => {
+    render(<PhonologyPage />)
+
+    fireEvent.click(screen.getByRole('button', { name: 'Compare b' }))
+
+    expect(defaultHookState.toggleCompare).toHaveBeenCalledWith('msa-c-b')
+  })
+
+  it('disables comparing until two sounds are selected', () => {
+    mockHook({ compareIds: ['msa-c-b'] })
+
+    render(<PhonologyPage />)
+
+    expect(
+      screen.getByRole('button', { name: 'Compare selected sounds' }),
+    ).toBeDisabled()
+  })
+
+  it('runs the comparison and shows differing and shared features', () => {
+    mockHook({
+      compareIds: ['msa-c-b', 'msa-c-m'],
+      comparisonStatus: 'success',
+      comparison: {
+        sound_ids: ['msa-c-b', 'msa-c-m'],
+        kinds: ['consonant', 'consonant'],
+        comparable: true,
+        shared: [
+          {
+            feature: 'voicing',
+            values: [
+              { sound_id: 'msa-c-b', value: 'voiced', description: null },
+              { sound_id: 'msa-c-m', value: 'voiced', description: null },
+            ],
+          },
+        ],
+        differing: [
+          {
+            feature: 'manner',
+            values: [
+              { sound_id: 'msa-c-b', value: 'stop', description: null },
+              { sound_id: 'msa-c-m', value: 'nasal', description: null },
+            ],
+          },
+        ],
+        differing_count: 1,
+        unverified_count: 2,
+        notice: 'Computed from provisional, unverified records.',
+        notes: [],
+      },
+    })
+
+    render(<PhonologyPage />)
+
+    const button = screen.getByRole('button', { name: 'Compare selected sounds' })
+    expect(button).toBeEnabled()
+    fireEvent.click(button)
+    expect(defaultHookState.runCompare).toHaveBeenCalled()
+
+    const results = within(
+      screen.getByRole('region', { name: 'Comparison results' }),
+    )
+    expect(results.getByText('manner')).toBeInTheDocument()
+    expect(results.getByText('msa-c-m: nasal')).toBeInTheDocument()
+    expect(results.getByText('voicing: voiced')).toBeInTheDocument()
+    expect(
+      results.getByText('Computed from provisional, unverified records.'),
+    ).toBeInTheDocument()
+  })
+
+  it('shows a note when the sounds are not comparable', () => {
+    mockHook({
+      compareIds: ['msa-c-b', 'msa-v-a_long'],
+      comparisonStatus: 'success',
+      comparison: {
+        sound_ids: ['msa-c-b', 'msa-v-a_long'],
+        kinds: ['consonant', 'vowel'],
+        comparable: false,
+        shared: [],
+        differing: [],
+        differing_count: 0,
+        unverified_count: 2,
+        notice: 'Computed from provisional records.',
+        notes: ['Consonants and vowels use different feature schemas.'],
+      },
+    })
+
+    render(<PhonologyPage />)
+
+    expect(
+      screen.getByText('Consonants and vowels use different feature schemas.'),
+    ).toBeInTheDocument()
+    expect(screen.queryByText('Differing features')).not.toBeInTheDocument()
   })
 })

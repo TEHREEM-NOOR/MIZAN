@@ -8,13 +8,17 @@ import {
 
 import { usePhonology } from '../../hooks/usePhonology'
 import type {
-  Consonant,
+  ComparisonResponse,
   FeatureDefinition,
   Manner,
   Place,
   ProfileId,
+  Provenance,
+  Sound,
   SoundKind,
   Voicing,
+  VowelLength,
+  VowelQuality,
 } from '../../services/phonology'
 
 import './PhonologyPage.css'
@@ -27,10 +31,49 @@ const MANNERS: Manner[] = [
   'stop', 'fricative', 'affricate', 'nasal', 'trill', 'lateral', 'approximant',
 ]
 
+// Combining marks (short-vowel diacritics) are shown on a dotted circle.
+function displayGrapheme(g: string): string {
+  return /\p{Mn}/u.test(g) ? '\u25cc' + g : g
+}
+
+function graphemeText(sound: Sound): string {
+  return sound.graphemes.length > 0
+    ? sound.graphemes.map(displayGrapheme).join('\u060c ')
+    : '\u2014'
+}
+
+function cardTags(sound: Sound): string[] {
+  if (sound.kind === 'vowel') {
+    const f = sound.features
+    return [f.quality, f.length, f.height, f.backness]
+  }
+  const f = sound.features
+  return [f.place, f.manner, f.voicing]
+}
+
+function featureRows(sound: Sound): [string, string][] {
+  if (sound.kind === 'vowel') {
+    const f = sound.features
+    return [
+      ['Quality', f.quality],
+      ['Length', f.length],
+      ['Height', f.height],
+      ['Backness', f.backness],
+    ]
+  }
+  const f = sound.features
+  return [
+    ['Place', f.place],
+    ['Manner', f.manner],
+    ['Voicing', f.voicing],
+    ['Pharyngealized', f.pharyngealized ? 'Yes' : 'No'],
+  ]
+}
+
 function ProvenancePanel({
   provenance,
 }: {
-  provenance: Consonant['provenance']
+  provenance: Provenance
 }): ReactElement {
   return h(
     'div',
@@ -104,51 +147,68 @@ function FeatureDefinitions({
 function SoundCard({
   sound,
   selected,
+  compared,
   onSelect,
+  onToggleCompare,
 }: {
-  sound: Consonant
+  sound: Sound
   selected: boolean
+  compared: boolean
   onSelect: () => void
+  onToggleCompare: () => void
 }): ReactElement {
   return h(
-    'button',
-    {
-      type: 'button',
-      className: `phon-sound-card${selected ? ' is-selected' : ''}`,
-      onClick: onSelect,
-      'aria-pressed': selected,
-    },
+    'div',
+    { className: 'phon-sound-card-wrap' },
     h(
-      'div',
-      { className: 'phon-sound-card__top' },
-      h('span', { className: 'phon-sound-card__id' }, sound.sound_id),
-      h('span', { className: 'phon-tag' }, sound.profile),
-    ),
-    h(
-      'div',
-      { className: 'phon-sound-card__symbols' },
+      'button',
+      {
+        type: 'button',
+        className: `phon-sound-card${selected ? ' is-selected' : ''}`,
+        onClick: onSelect,
+        'aria-pressed': selected,
+      },
       h(
-        'span',
-        { className: 'phon-grapheme', lang: 'ar', dir: 'rtl' },
-        sound.graphemes.length > 0 ? sound.graphemes.join('\u060c ') : '\u2014',
+        'div',
+        { className: 'phon-sound-card__top' },
+        h('span', { className: 'phon-sound-card__id' }, sound.sound_id),
+        h('span', { className: 'phon-tag' }, sound.profile),
       ),
-      h('span', { className: 'phon-ipa', dir: 'ltr' }, `/${sound.ipa}/`),
+      h(
+        'div',
+        { className: 'phon-sound-card__symbols' },
+        h(
+          'span',
+          { className: 'phon-grapheme', lang: 'ar', dir: 'rtl' },
+          graphemeText(sound),
+        ),
+        h('span', { className: 'phon-ipa', dir: 'ltr' }, `/${sound.ipa}/`),
+      ),
+      h(
+        'div',
+        { className: 'phon-sound-card__features' },
+        cardTags(sound).map((tag, index) => h('span', { key: `${tag}-${index}` }, tag)),
+      ),
+      sound.kind === 'consonant' && sound.features.pharyngealized
+        ? h('span', { className: 'phon-tag phon-tag--emphasis' }, 'Pharyngealized')
+        : null,
+      h(
+        'div',
+        { className: 'phon-sound-card__evidence' },
+        h('span', null, sound.provenance.evidence_status),
+        h('span', null, sound.provenance.verification),
+      ),
     ),
     h(
-      'div',
-      { className: 'phon-sound-card__features' },
-      h('span', null, sound.features.place),
-      h('span', null, sound.features.manner),
-      h('span', null, sound.features.voicing),
-    ),
-    sound.features.pharyngealized
-      ? h('span', { className: 'phon-tag phon-tag--emphasis' }, 'Pharyngealized')
-      : null,
-    h(
-      'div',
-      { className: 'phon-sound-card__evidence' },
-      h('span', null, sound.provenance.evidence_status),
-      h('span', null, sound.provenance.verification),
+      'button',
+      {
+        type: 'button',
+        className: 'phon-secondary-button phon-compare-toggle',
+        onClick: onToggleCompare,
+        'aria-pressed': compared,
+        'aria-label': `Compare ${sound.ipa}`,
+      },
+      compared ? 'Selected' : 'Compare',
     ),
   )
 }
@@ -159,7 +219,7 @@ function SoundDetail({
   error,
   onRetry,
 }: {
-  sound: Consonant | null
+  sound: Sound | null
   status: string
   error: string | null
   onRetry: () => void
@@ -177,7 +237,7 @@ function SoundDetail({
       'section',
       { className: 'phon-detail phon-detail--empty' },
       h('span', { className: 'phon-eyebrow' }, 'SOUND INSPECTOR'),
-      h('h2', null, 'Select a consonant'),
+      h('h2', null, 'Select a sound'),
       h(
         'p',
         { className: 'phon-muted' },
@@ -185,9 +245,6 @@ function SoundDetail({
       ),
     )
   }
-
-  const feature = (label: string, value: string) =>
-    h('div', { key: label }, h('dt', null, label), h('dd', null, value))
 
   return h(
     'section',
@@ -213,7 +270,7 @@ function SoundDetail({
         h(
           'span',
           { className: 'phon-detail__grapheme', lang: 'ar', dir: 'rtl' },
-          sound.graphemes.join('\u060c ') || '\u2014',
+          graphemeText(sound),
         ),
       ),
       h(
@@ -238,10 +295,9 @@ function SoundDetail({
       h(
         'dl',
         null,
-        feature('Place', sound.features.place),
-        feature('Manner', sound.features.manner),
-        feature('Voicing', sound.features.voicing),
-        feature('Pharyngealized', sound.features.pharyngealized ? 'Yes' : 'No'),
+        featureRows(sound).map(([label, value]) =>
+          h('div', { key: label }, h('dt', null, label), h('dd', null, value)),
+        ),
       ),
     ),
     h(
@@ -289,24 +345,163 @@ function SoundDetail({
   )
 }
 
+function ComparisonPanel({
+  ids,
+  comparison,
+  status,
+  error,
+  onRun,
+  onClear,
+  onRemove,
+}: {
+  ids: string[]
+  comparison: ComparisonResponse | null
+  status: string
+  error: string | null
+  onRun: () => void
+  onClear: () => void
+  onRemove: (id: string) => void
+}): ReactElement {
+  return h(
+    'section',
+    { className: 'phon-section phon-compare' },
+    h(
+      'div',
+      { className: 'phon-section__heading' },
+      h(
+        'div',
+        null,
+        h('span', { className: 'phon-eyebrow' }, 'COMPARISON'),
+        h('h2', null, 'Sound comparison'),
+      ),
+    ),
+    h(
+      'p',
+      { className: 'phon-muted' },
+      'Choose 2 to 4 sounds with the Compare buttons, then compare their features.',
+    ),
+    ids.length > 0
+      ? h(
+          'div',
+          { className: 'phon-compare__chips' },
+          ids.map((id) =>
+            h(
+              'span',
+              { className: 'phon-tag', key: id },
+              id,
+              ' ',
+              h(
+                'button',
+                {
+                  type: 'button',
+                  'aria-label': `Remove ${id} from comparison`,
+                  onClick: () => onRemove(id),
+                },
+                '\u00d7',
+              ),
+            ),
+          ),
+        )
+      : null,
+    h(
+      'div',
+      { className: 'phon-compare__actions' },
+      h(
+        'button',
+        {
+          type: 'button',
+          className: 'phon-primary-button',
+          disabled: ids.length < 2 || status === 'loading',
+          onClick: onRun,
+        },
+        'Compare selected sounds',
+      ),
+      h(
+        'button',
+        {
+          type: 'button',
+          className: 'phon-secondary-button',
+          disabled: ids.length === 0,
+          onClick: onClear,
+        },
+        'Clear comparison',
+      ),
+    ),
+    status === 'loading'
+      ? h('p', { className: 'phon-loading', role: 'status' }, 'Comparing...')
+      : null,
+    status === 'error'
+      ? h('div', { className: 'phon-error', role: 'alert' }, h('p', null, error))
+      : null,
+    comparison
+      ? h(
+          'section',
+          { 'aria-label': 'Comparison results', className: 'phon-compare__results' },
+          h('p', { className: 'phon-muted' }, comparison.notice),
+          comparison.notes.map((note) => h('p', { key: note }, note)),
+          comparison.comparable
+            ? h(
+                'div',
+                null,
+                h('h3', null, 'Differing features'),
+                comparison.differing.length === 0
+                  ? h('p', { className: 'phon-muted' }, 'No differing features.')
+                  : comparison.differing.map((entry) =>
+                      h(
+                        'div',
+                        { key: entry.feature },
+                        h('h4', null, entry.feature),
+                        h(
+                          'ul',
+                          null,
+                          entry.values.map((v) =>
+                            h('li', { key: v.sound_id }, `${v.sound_id}: ${v.value}`),
+                          ),
+                        ),
+                      ),
+                    ),
+                h('h3', null, 'Shared features'),
+                comparison.shared.length === 0
+                  ? h('p', { className: 'phon-muted' }, 'No shared features.')
+                  : h(
+                      'ul',
+                      null,
+                      comparison.shared.map((entry) =>
+                        h(
+                          'li',
+                          { key: entry.feature },
+                          `${entry.feature}: ${entry.values[0].value}`,
+                        ),
+                      ),
+                    ),
+              )
+            : null,
+        )
+      : null,
+  )
+}
+
 function Field({
+  id,
   label,
   value,
   onChange,
   options,
 }: {
+  id: string
   label: string
   value: string
   onChange: (value: string) => void
   options: [string, string][]
 }): ReactElement {
   return h(
-    'label',
-    null,
-    label,
+    'div',
+    { className: 'phon-field' },
+    h('label', { htmlFor: id }, label),
     h(
       'select',
       {
+        id,
         value,
         onChange: (event: ChangeEvent<HTMLSelectElement>) =>
           onChange(event.target.value),
@@ -335,6 +530,13 @@ export default function PhonologyPage(): ReactElement {
     selectSound,
     refreshInventory,
     refreshFeatures,
+    compareIds,
+    comparison,
+    comparisonStatus,
+    comparisonError,
+    toggleCompare,
+    clearCompare,
+    runCompare,
   } = usePhonology()
 
   const [searchInput, setSearchInput] = useState('')
@@ -350,6 +552,68 @@ export default function PhonologyPage(): ReactElement {
 
   const sounds = inventory?.sounds ?? []
   const warnings = inventory?.warnings ?? []
+  const isVowel = filters.kind === 'vowel'
+
+  const kindFilters = isVowel
+    ? [
+        h(Field, {
+          key: 'quality',
+          id: 'phon-quality',
+          label: 'Quality',
+          value: filters.quality ?? '',
+          onChange: (v: string) =>
+            updateFilters({ quality: v ? (v as VowelQuality) : undefined }),
+          options: [['', 'All'], ['a', 'a'], ['i', 'i'], ['u', 'u']],
+        }),
+        h(Field, {
+          key: 'length',
+          id: 'phon-length',
+          label: 'Length',
+          value: filters.length ?? '',
+          onChange: (v: string) =>
+            updateFilters({ length: v ? (v as VowelLength) : undefined }),
+          options: [['', 'All'], ['short', 'Short'], ['long', 'Long']],
+        }),
+      ]
+    : [
+        h(Field, {
+          key: 'place',
+          id: 'phon-place',
+          label: 'Place',
+          value: filters.place ?? '',
+          onChange: (v: string) =>
+            updateFilters({ place: v ? (v as Place) : undefined }),
+          options: [['', 'All places'], ...PLACES.map((p): [string, string] => [p, p])],
+        }),
+        h(Field, {
+          key: 'manner',
+          id: 'phon-manner',
+          label: 'Manner',
+          value: filters.manner ?? '',
+          onChange: (v: string) =>
+            updateFilters({ manner: v ? (v as Manner) : undefined }),
+          options: [['', 'All manners'], ...MANNERS.map((m): [string, string] => [m, m])],
+        }),
+        h(Field, {
+          key: 'voicing',
+          id: 'phon-voicing',
+          label: 'Voicing',
+          value: filters.voicing ?? '',
+          onChange: (v: string) =>
+            updateFilters({ voicing: v ? (v as Voicing) : undefined }),
+          options: [['', 'All'], ['voiced', 'Voiced'], ['voiceless', 'Voiceless']],
+        }),
+        h(Field, {
+          key: 'pharyngealized',
+          id: 'phon-pharyngealized',
+          label: 'Pharyngealization',
+          value:
+            filters.pharyngealized === undefined ? '' : String(filters.pharyngealized),
+          onChange: (v: string) =>
+            updateFilters({ pharyngealized: v === '' ? undefined : v === 'true' }),
+          options: [['', 'All'], ['true', 'Yes'], ['false', 'No']],
+        }),
+      ]
 
   return h(
     'div',
@@ -366,7 +630,7 @@ export default function PhonologyPage(): ReactElement {
         h(
           'p',
           null,
-          'Explore Arabic consonants through their orthographic representations, phonemic transcriptions, articulatory features, and phonetic realizations.',
+          'Explore Arabic consonants and vowels through their orthographic representations, phonemic transcriptions, articulatory features, and phonetic realizations.',
         ),
       ),
       h(
@@ -475,47 +739,21 @@ export default function PhonologyPage(): ReactElement {
         'div',
         { className: 'phon-filter-grid' },
         h(Field, {
+          id: 'phon-kind',
           label: 'Sound type',
           value: filters.kind ?? 'consonant',
           onChange: (v: string) => updateFilters({ kind: v as SoundKind }),
           options: [['consonant', 'Consonants'], ['vowel', 'Vowels']],
         }),
         h(Field, {
+          id: 'phon-profile',
           label: 'Profile',
           value: filters.profile ?? '',
           onChange: (v: string) =>
             updateFilters({ profile: v ? (v as ProfileId) : undefined }),
           options: [['', 'All profiles'], ['msa', 'MSA'], ['quranic', 'Quranic']],
         }),
-        h(Field, {
-          label: 'Place',
-          value: filters.place ?? '',
-          onChange: (v: string) =>
-            updateFilters({ place: v ? (v as Place) : undefined }),
-          options: [['', 'All places'], ...PLACES.map((p): [string, string] => [p, p])],
-        }),
-        h(Field, {
-          label: 'Manner',
-          value: filters.manner ?? '',
-          onChange: (v: string) =>
-            updateFilters({ manner: v ? (v as Manner) : undefined }),
-          options: [['', 'All manners'], ...MANNERS.map((m): [string, string] => [m, m])],
-        }),
-        h(Field, {
-          label: 'Voicing',
-          value: filters.voicing ?? '',
-          onChange: (v: string) =>
-            updateFilters({ voicing: v ? (v as Voicing) : undefined }),
-          options: [['', 'All'], ['voiced', 'Voiced'], ['voiceless', 'Voiceless']],
-        }),
-        h(Field, {
-          label: 'Pharyngealization',
-          value:
-            filters.pharyngealized === undefined ? '' : String(filters.pharyngealized),
-          onChange: (v: string) =>
-            updateFilters({ pharyngealized: v === '' ? undefined : v === 'true' }),
-          options: [['', 'All'], ['true', 'Yes'], ['false', 'No']],
-        }),
+        ...kindFilters,
       ),
 
       h(
@@ -546,19 +784,6 @@ export default function PhonologyPage(): ReactElement {
         )
       : null,
 
-    filters.kind === 'vowel'
-      ? h(
-          'aside',
-          { className: 'phon-warning' },
-          h('strong', null, 'Vowel inventory not implemented'),
-          h(
-            'p',
-            null,
-            'The backend currently provides consonant records only. No vowel records are fabricated or substituted here.',
-          ),
-        )
-      : null,
-
     h(
       'section',
       { className: 'phon-inventory-layout' },
@@ -572,7 +797,7 @@ export default function PhonologyPage(): ReactElement {
             'div',
             null,
             h('span', { className: 'phon-eyebrow' }, 'SOUND INVENTORY'),
-            h('h2', null, 'Consonants'),
+            h('h2', null, isVowel ? 'Vowels' : 'Consonants'),
           ),
           h(
             'button',
@@ -628,7 +853,9 @@ export default function PhonologyPage(): ReactElement {
                   key: sound.sound_id,
                   sound,
                   selected: selectedSound?.sound_id === sound.sound_id,
+                  compared: compareIds.includes(sound.sound_id),
                   onSelect: () => void selectSound(sound.sound_id),
+                  onToggleCompare: () => toggleCompare(sound.sound_id),
                 }),
               ),
             )
@@ -644,6 +871,16 @@ export default function PhonologyPage(): ReactElement {
         },
       }),
     ),
+
+    h(ComparisonPanel, {
+      ids: compareIds,
+      comparison,
+      status: comparisonStatus,
+      error: comparisonError,
+      onRun: () => void runCompare(),
+      onClear: clearCompare,
+      onRemove: toggleCompare,
+    }),
 
     featuresStatus === 'error'
       ? h(

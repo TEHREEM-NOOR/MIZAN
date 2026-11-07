@@ -4,12 +4,15 @@ import { act, renderHook, waitFor } from '@testing-library/react'
 import { usePhonology } from './usePhonology'
 
 import {
+  compareSounds,
   getFeatures,
   getSound,
   getSounds,
+  type ComparisonResponse,
 } from '../services/phonology'
 
 vi.mock('../services/phonology', () => ({
+  compareSounds: vi.fn(),
   getFeatures: vi.fn(),
   getSound: vi.fn(),
   getSounds: vi.fn(),
@@ -50,6 +53,26 @@ const mockFeatures = {
   features: [],
 }
 
+const mockComparison: ComparisonResponse = {
+  sound_ids: ['msa-c-b', 'msa-c-m'],
+  kinds: ['consonant', 'consonant'],
+  comparable: true,
+  shared: [],
+  differing: [
+    {
+      feature: 'manner',
+      values: [
+        { sound_id: 'msa-c-b', value: 'stop', description: null },
+        { sound_id: 'msa-c-m', value: 'nasal', description: null },
+      ],
+    },
+  ],
+  differing_count: 1,
+  unverified_count: 2,
+  notice: 'Computed from provisional records.',
+  notes: [],
+}
+
 describe('usePhonology', () => {
   beforeEach(() => {
     vi.clearAllMocks()
@@ -57,6 +80,7 @@ describe('usePhonology', () => {
     vi.mocked(getSounds).mockResolvedValue(mockInventory)
     vi.mocked(getFeatures).mockResolvedValue(mockFeatures)
     vi.mocked(getSound).mockResolvedValue(mockSound)
+    vi.mocked(compareSounds).mockResolvedValue(mockComparison)
   })
 
   it('loads the initial inventory', async () => {
@@ -82,7 +106,7 @@ describe('usePhonology', () => {
     )
   })
 
-  it('loads feature definitions', async () => {
+  it('loads consonant feature definitions first', async () => {
     const { result } = renderHook(() => usePhonology())
 
     await waitFor(() => {
@@ -90,6 +114,37 @@ describe('usePhonology', () => {
     })
 
     expect(result.current.features).toEqual(mockFeatures)
+    expect(getFeatures).toHaveBeenCalledWith('consonant')
+  })
+
+  it('loads vowel feature definitions when the kind changes', async () => {
+    const { result } = renderHook(() => usePhonology())
+
+    await waitFor(() => {
+      expect(result.current.featuresStatus).toBe('success')
+    })
+
+    await act(async () => {
+      result.current.updateFilters({ kind: 'vowel' })
+    })
+
+    await waitFor(() => {
+      expect(getFeatures).toHaveBeenCalledWith('vowel')
+    })
+  })
+
+  it('clears kind-specific filters when the kind changes', async () => {
+    const { result } = renderHook(() => usePhonology())
+
+    await act(async () => {
+      result.current.updateFilters({ place: 'bilabial' })
+    })
+    await act(async () => {
+      result.current.updateFilters({ kind: 'vowel' })
+    })
+
+    expect(result.current.filters.kind).toBe('vowel')
+    expect(result.current.filters.place).toBeUndefined()
   })
 
   it('selects a sound and loads its detail', async () => {
@@ -218,5 +273,91 @@ describe('usePhonology', () => {
     })
 
     expect(getSounds).toHaveBeenCalledTimes(2)
+  })
+
+  it('toggles sounds for comparison and runs the comparison', async () => {
+    const { result } = renderHook(() => usePhonology())
+
+    await act(async () => {
+      result.current.toggleCompare('msa-c-b')
+    })
+    await act(async () => {
+      result.current.toggleCompare('msa-c-m')
+    })
+
+    expect(result.current.compareIds).toEqual(['msa-c-b', 'msa-c-m'])
+
+    await act(async () => {
+      await result.current.runCompare()
+    })
+
+    expect(compareSounds).toHaveBeenCalledWith(['msa-c-b', 'msa-c-m'])
+    expect(result.current.comparison?.differing_count).toBe(1)
+    expect(result.current.comparisonStatus).toBe('success')
+  })
+
+  it('does not run a comparison with fewer than two sounds', async () => {
+    const { result } = renderHook(() => usePhonology())
+
+    await act(async () => {
+      result.current.toggleCompare('msa-c-b')
+    })
+    await act(async () => {
+      await result.current.runCompare()
+    })
+
+    expect(compareSounds).not.toHaveBeenCalled()
+  })
+
+  it('allows at most four sounds in a comparison', async () => {
+    const { result } = renderHook(() => usePhonology())
+
+    for (const id of ['a', 'b', 'c', 'd', 'e']) {
+      await act(async () => {
+        result.current.toggleCompare(`msa-c-${id}`)
+      })
+    }
+
+    expect(result.current.compareIds).toHaveLength(4)
+  })
+
+  it('removes a sound when toggled twice and clears everything', async () => {
+    const { result } = renderHook(() => usePhonology())
+
+    await act(async () => {
+      result.current.toggleCompare('msa-c-b')
+    })
+    await act(async () => {
+      result.current.toggleCompare('msa-c-b')
+    })
+    expect(result.current.compareIds).toEqual([])
+
+    await act(async () => {
+      result.current.toggleCompare('msa-c-b')
+    })
+    await act(async () => {
+      result.current.clearCompare()
+    })
+    expect(result.current.compareIds).toEqual([])
+    expect(result.current.comparison).toBeNull()
+  })
+
+  it('reports comparison errors', async () => {
+    vi.mocked(compareSounds).mockRejectedValue(new Error('Compare failed'))
+
+    const { result } = renderHook(() => usePhonology())
+
+    await act(async () => {
+      result.current.toggleCompare('msa-c-b')
+    })
+    await act(async () => {
+      result.current.toggleCompare('msa-c-m')
+    })
+    await act(async () => {
+      await result.current.runCompare()
+    })
+
+    expect(result.current.comparisonStatus).toBe('error')
+    expect(result.current.comparisonError).toBe('Compare failed')
   })
 })

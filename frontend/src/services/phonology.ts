@@ -27,6 +27,11 @@ export type Manner =
 
 export type Voicing = 'voiceless' | 'voiced'
 
+export type VowelQuality = 'a' | 'i' | 'u'
+export type VowelLength = 'short' | 'long'
+export type VowelHeight = 'high' | 'low'
+export type VowelBackness = 'front' | 'central' | 'back'
+
 export type EvidenceStatus =
   | 'source_supported'
   | 'generalization'
@@ -58,6 +63,13 @@ export interface ConsonantFeatures {
   pharyngealized: boolean
 }
 
+export interface VowelFeatures {
+  quality: VowelQuality
+  length: VowelLength
+  height: VowelHeight
+  backness: VowelBackness
+}
+
 export interface Realization {
   phonetic: string
   profile: ProfileId
@@ -78,6 +90,21 @@ export interface Consonant {
   schema_version: string
 }
 
+export interface Vowel {
+  sound_id: string
+  kind: 'vowel'
+  profile: ProfileId
+  ipa: string
+  graphemes: string[]
+  features: VowelFeatures
+  realizations: Realization[]
+  explanation: string | null
+  provenance: Provenance
+  schema_version: string
+}
+
+export type Sound = Consonant | Vowel
+
 export interface FeatureValueDefinition {
   feature: string
   value: string
@@ -96,11 +123,34 @@ export interface SoundListResponse {
   unverified_count: number
   notice: string
   warnings: string[]
-  sounds: Consonant[]
+  sounds: Sound[]
 }
 
 export interface FeaturesResponse {
   features: FeatureDefinition[]
+}
+
+export interface FeatureValueRef {
+  sound_id: string
+  value: string
+  description: string | null
+}
+
+export interface FeatureComparison {
+  feature: string
+  values: FeatureValueRef[]
+}
+
+export interface ComparisonResponse {
+  sound_ids: string[]
+  kinds: SoundKind[]
+  comparable: boolean
+  shared: FeatureComparison[]
+  differing: FeatureComparison[]
+  differing_count: number
+  unverified_count: number
+  notice: string
+  notes: string[]
 }
 
 export interface SoundFilters {
@@ -110,6 +160,8 @@ export interface SoundFilters {
   manner?: Manner
   voicing?: Voicing
   pharyngealized?: boolean
+  quality?: VowelQuality
+  length?: VowelLength
   q?: string
   include_realizations?: boolean
 }
@@ -125,6 +177,8 @@ function buildSoundQuery(filters: SoundFilters = {}): string {
   if (filters.pharyngealized !== undefined) {
     params.set('pharyngealized', String(filters.pharyngealized))
   }
+  if (filters.quality !== undefined) params.set('quality', filters.quality)
+  if (filters.length !== undefined) params.set('length', filters.length)
   if (filters.q !== undefined && filters.q.length > 0) {
     params.set('q', filters.q)
   }
@@ -144,12 +198,28 @@ export async function getSounds(
   )
 }
 
-export async function getSound(soundId: string): Promise<Consonant> {
-  return apiGet<Consonant>(
+export async function getSound(soundId: string): Promise<Sound> {
+  return apiGet<Sound>(
     `/api/v1/phonology/sounds/${encodeURIComponent(soundId)}`,
   )
 }
 
-export async function getFeatures(): Promise<FeaturesResponse> {
-  return apiGet<FeaturesResponse>('/api/v1/phonology/features')
+export async function getFeatures(
+  kind: SoundKind = 'consonant',
+): Promise<FeaturesResponse> {
+  const path =
+    kind === 'vowel'
+      ? '/api/v1/phonology/features?kind=vowel'
+      : '/api/v1/phonology/features'
+  return apiGet<FeaturesResponse>(path)
+}
+
+export async function compareSounds(
+  ids: string[],
+): Promise<ComparisonResponse> {
+  const params = new URLSearchParams()
+  for (const id of ids) params.append('ids', id)
+  return apiGet<ComparisonResponse>(
+    `/api/v1/phonology/compare?${params.toString()}`,
+  )
 }

@@ -1,38 +1,28 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
 
 import {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-} from 'react'
-
-import {
+  compareSounds,
   getFeatures,
   getSound,
   getSounds,
-  type Consonant,
+  type ComparisonResponse,
   type FeaturesResponse,
+  type Sound,
   type SoundFilters,
   type SoundListResponse,
 } from '../services/phonology'
 
 import { ApiError } from '../services/apiClient'
 
-// -----------------------------------------------------------------------------
-// State types
-// -----------------------------------------------------------------------------
+export type RequestStatus = 'idle' | 'loading' | 'success' | 'error'
 
-export type RequestStatus =
-  | 'idle'
-  | 'loading'
-  | 'success'
-  | 'error'
+export const MAX_COMPARE = 4
 
 export interface PhonologyState {
   inventory: SoundListResponse | null
   features: FeaturesResponse | null
 
-  selectedSound: Consonant | null
+  selectedSound: Sound | null
 
   inventoryStatus: RequestStatus
   featuresStatus: RequestStatus
@@ -57,45 +47,35 @@ const INITIAL_STATE: PhonologyState = {
   detailError: null,
 }
 
-// -----------------------------------------------------------------------------
-// Error handling
-// -----------------------------------------------------------------------------
+const DEFAULT_FILTERS: SoundFilters = {
+  kind: 'consonant',
+  profile: 'msa',
+  include_realizations: false,
+}
 
 function errorMessage(error: unknown): string {
-  if (error instanceof ApiError) {
-    return error.message
-  }
-
-  if (error instanceof Error) {
-    return error.message
-  }
-
+  if (error instanceof ApiError) return error.message
+  if (error instanceof Error) return error.message
   return 'An unexpected error occurred while loading phonology data.'
 }
 
-// -----------------------------------------------------------------------------
-// Hook
-// -----------------------------------------------------------------------------
-
 export function usePhonology() {
-  const [state, setState] =
-    useState<PhonologyState>(INITIAL_STATE)
+  const [state, setState] = useState<PhonologyState>(INITIAL_STATE)
+  const [filters, setFilters] = useState<SoundFilters>(DEFAULT_FILTERS)
 
-  const [filters, setFilters] = useState<SoundFilters>({
-    kind: 'consonant',
-    profile: 'msa',
-    include_realizations: false,
-  })
+  const [compareIds, setCompareIds] = useState<string[]>([])
+  const [comparison, setComparison] = useState<ComparisonResponse | null>(null)
+  const [comparisonStatus, setComparisonStatus] =
+    useState<RequestStatus>('idle')
+  const [comparisonError, setComparisonError] = useState<string | null>(null)
 
   const inventoryRequestId = useRef(0)
   const featureRequestId = useRef(0)
   const detailRequestId = useRef(0)
-
+  const comparisonRequestId = useRef(0)
   const selectedSoundId = useRef<string | null>(null)
 
-  // ---------------------------------------------------------------------------
-  // Inventory
-  // ---------------------------------------------------------------------------
+  const featureKind = filters.kind ?? 'consonant'
 
   const loadInventory = useCallback(async () => {
     const requestId = ++inventoryRequestId.current
@@ -109,45 +89,28 @@ export function usePhonology() {
     try {
       const result = await getSounds(filters)
 
-      if (requestId !== inventoryRequestId.current) {
-        return
-      }
+      if (requestId !== inventoryRequestId.current) return
 
-      setState((previous) => {
-        const stillSelected = result.sounds.some(
-          (sound) =>
-            sound.sound_id === selectedSoundId.current,
-        )
+      const stillSelected = result.sounds.some(
+        (sound) => sound.sound_id === selectedSoundId.current,
+      )
 
-        return {
-          ...previous,
-          inventory: result,
-          selectedSound: stillSelected
-            ? previous.selectedSound
-            : null,
-          inventoryStatus: 'success',
-          inventoryError: null,
-          detailStatus: stillSelected
-            ? previous.detailStatus
-            : 'idle',
-          detailError: null,
-        }
-      })
-
-      if (
-        selectedSoundId.current &&
-        !result.sounds.some(
-          (sound) =>
-            sound.sound_id === selectedSoundId.current,
-        )
-      ) {
+      if (selectedSoundId.current && !stillSelected) {
         selectedSoundId.current = null
         detailRequestId.current++
       }
+
+      setState((previous) => ({
+        ...previous,
+        inventory: result,
+        selectedSound: stillSelected ? previous.selectedSound : null,
+        inventoryStatus: 'success',
+        inventoryError: null,
+        detailStatus: stillSelected ? previous.detailStatus : 'idle',
+        detailError: null,
+      }))
     } catch (error) {
-      if (requestId !== inventoryRequestId.current) {
-        return
-      }
+      if (requestId !== inventoryRequestId.current) return
 
       setState((previous) => ({
         ...previous,
@@ -156,10 +119,6 @@ export function usePhonology() {
       }))
     }
   }, [filters])
-
-  // ---------------------------------------------------------------------------
-  // Feature definitions
-  // ---------------------------------------------------------------------------
 
   const loadFeatures = useCallback(async () => {
     const requestId = ++featureRequestId.current
@@ -171,11 +130,9 @@ export function usePhonology() {
     }))
 
     try {
-      const result = await getFeatures()
+      const result = await getFeatures(featureKind)
 
-      if (requestId !== featureRequestId.current) {
-        return
-      }
+      if (requestId !== featureRequestId.current) return
 
       setState((previous) => ({
         ...previous,
@@ -184,9 +141,7 @@ export function usePhonology() {
         featuresError: null,
       }))
     } catch (error) {
-      if (requestId !== featureRequestId.current) {
-        return
-      }
+      if (requestId !== featureRequestId.current) return
 
       setState((previous) => ({
         ...previous,
@@ -194,15 +149,9 @@ export function usePhonology() {
         featuresError: errorMessage(error),
       }))
     }
-  }, [])
+  }, [featureKind])
 
-  // ---------------------------------------------------------------------------
-  // Selected sound detail
-  // ---------------------------------------------------------------------------
-
-  const selectSound = useCallback(async (
-    soundId: string | null,
-  ) => {
+  const selectSound = useCallback(async (soundId: string | null) => {
     selectedSoundId.current = soundId
 
     const requestId = ++detailRequestId.current
@@ -217,7 +166,6 @@ export function usePhonology() {
       return
     }
 
-    // Display the inventory record immediately while detail loads.
     setState((previous) => ({
       ...previous,
       selectedSound:
@@ -260,35 +208,19 @@ export function usePhonology() {
     }
   }, [])
 
-  // ---------------------------------------------------------------------------
-  // Filter updates
-  // ---------------------------------------------------------------------------
-
-  const updateFilters = useCallback((
-    updates: Partial<SoundFilters>,
-  ) => {
-    setFilters((previous) => ({
-      ...previous,
-      ...updates,
-    }))
-
-    // Invalidate any pending detail request.
-    selectedSoundId.current = null
-    detailRequestId.current++
-
-    setState((previous) => ({
-      ...previous,
-      selectedSound: null,
-      detailStatus: 'idle',
-      detailError: null,
-    }))
-  }, [])
-
-  const resetFilters = useCallback(() => {
-    setFilters({
-      kind: 'consonant',
-      profile: 'msa',
-      include_realizations: true,
+  const updateFilters = useCallback((updates: Partial<SoundFilters>) => {
+    setFilters((previous) => {
+      const next: SoundFilters = { ...previous, ...updates }
+      if (updates.kind !== undefined && updates.kind !== previous.kind) {
+        // Consonant and vowel filters do not apply to each other.
+        next.place = undefined
+        next.manner = undefined
+        next.voicing = undefined
+        next.pharyngealized = undefined
+        next.quality = undefined
+        next.length = undefined
+      }
+      return next
     })
 
     selectedSoundId.current = null
@@ -302,9 +234,60 @@ export function usePhonology() {
     }))
   }, [])
 
-  // ---------------------------------------------------------------------------
-  // Initial loading and filter-driven loading
-  // ---------------------------------------------------------------------------
+  const resetFilters = useCallback(() => {
+    setFilters(DEFAULT_FILTERS)
+
+    selectedSoundId.current = null
+    detailRequestId.current++
+
+    setState((previous) => ({
+      ...previous,
+      selectedSound: null,
+      detailStatus: 'idle',
+      detailError: null,
+    }))
+  }, [])
+
+  const toggleCompare = useCallback((soundId: string) => {
+    comparisonRequestId.current++
+    setComparison(null)
+    setComparisonStatus('idle')
+    setComparisonError(null)
+    setCompareIds((previous) => {
+      if (previous.includes(soundId)) {
+        return previous.filter((id) => id !== soundId)
+      }
+      if (previous.length >= MAX_COMPARE) return previous
+      return [...previous, soundId]
+    })
+  }, [])
+
+  const clearCompare = useCallback(() => {
+    comparisonRequestId.current++
+    setCompareIds([])
+    setComparison(null)
+    setComparisonStatus('idle')
+    setComparisonError(null)
+  }, [])
+
+  const runCompare = useCallback(async () => {
+    if (compareIds.length < 2) return
+
+    const requestId = ++comparisonRequestId.current
+    setComparisonStatus('loading')
+    setComparisonError(null)
+
+    try {
+      const result = await compareSounds(compareIds)
+      if (requestId !== comparisonRequestId.current) return
+      setComparison(result)
+      setComparisonStatus('success')
+    } catch (error) {
+      if (requestId !== comparisonRequestId.current) return
+      setComparisonStatus('error')
+      setComparisonError(errorMessage(error))
+    }
+  }, [compareIds])
 
   useEffect(() => {
     void loadInventory()
@@ -314,30 +297,29 @@ export function usePhonology() {
     void loadFeatures()
   }, [loadFeatures])
 
-  // Invalidate requests on unmount.
   useEffect(() => {
     return () => {
       inventoryRequestId.current++
       featureRequestId.current++
       detailRequestId.current++
+      comparisonRequestId.current++
     }
   }, [])
 
-  // ---------------------------------------------------------------------------
-  // Public API
-  // ---------------------------------------------------------------------------
-
   return {
     ...state,
-
     filters,
-
     updateFilters,
     resetFilters,
-
     selectSound,
-
     refreshInventory: loadInventory,
     refreshFeatures: loadFeatures,
+    compareIds,
+    comparison,
+    comparisonStatus,
+    comparisonError,
+    toggleCompare,
+    clearCompare,
+    runCompare,
   }
 }
