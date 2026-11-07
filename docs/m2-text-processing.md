@@ -79,6 +79,4 @@ Frontend: docker compose exec mizan-frontend npm test
 - No morphology, root/pattern, lemma, POS, clitic, verse data, CAMeL Tools or LLM features.
 
 ## Progress log
-- M2.1-M2.6 backend complete (187 backend tests passing).
-- Task 7 frontend service and hook complete.
-- Task 8 lab page written; verification pending.
+- Status: Tasks 1-10 complete. 187 backend tests and 37 frontend tests pass; lint and build are clean.
