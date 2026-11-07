@@ -4,10 +4,17 @@ import Logo from '../components/Logo'
 import { MODULES, STATUS_LABEL } from './modules'
 import './AppShell.css'
 
+const TEXT_LAB_PATH = '/labs/text-processing'
+
 export default function AppShell() {
   const [open, setOpen] = useState(false)
   const { pathname } = useLocation()
   const current = MODULES.find((m) => pathname === `/modules/${m.id}`)
+  const title = current
+    ? current.name
+    : pathname === TEXT_LAB_PATH
+      ? 'Arabic Text Processing Lab'
+      : 'Dashboard'
 
   return (
     <div className="shell">
@@ -23,6 +30,17 @@ export default function AppShell() {
         <nav aria-label="Main navigation">
           <NavLink to="/" end className="nav-link" onClick={() => setOpen(false)}>
             <span className="nav-text">Dashboard</span>
+          </NavLink>
+
+          <div className="nav-label">Laboratories</div>
+          <NavLink
+            to={TEXT_LAB_PATH}
+            className="nav-link"
+            onClick={() => setOpen(false)}
+          >
+            <span className="nav-dot" style={{ background: 'var(--teal)' }} />
+            <span className="nav-text">Arabic Text Processing Lab</span>
+            <span className="nav-status">M2 foundation</span>
           </NavLink>
 
           <div className="nav-label">Modules</div>
@@ -54,7 +72,7 @@ export default function AppShell() {
           >
             Menu
           </button>
-          <div className="header-title">{current ? current.name : 'Dashboard'}</div>
+          <div className="header-title">{title}</div>
           <div className="header-tagline">
             Understanding Arabic Through Linguistic Structure and Computation
           </div>

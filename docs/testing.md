@@ -14,11 +14,18 @@ docker compose exec mizan-frontend npm run build
 docker compose exec mizan-frontend npm run lint
 ```
 
+Last full run (end of M2): 187 backend tests passed, 37 frontend tests passed, lint and build clean.
+
+M2 test files (backend): test_unicode_inspector, test_orthography, test_tokenizer, test_normalization, test_text_processor, test_text_processing_api. Frontend: TextProcessingPage.test.tsx, useTextProcessing.test.ts.
+
+Arabic test literals in M2 backend tests use `\u` escapes, so tests check real code points, not how a terminal displays them.
+
 Manual end-to-end checks:
 
 1. Open http://localhost:5180. The backend card shows healthy and the database ok.
 2. The dashboard lists 2 profiles, 4 models and 6 engines, all planned.
 3. `docker compose stop mizan-db`, then refresh: degraded, while profiles and models still load.
 4. `docker compose stop mizan-backend`, then refresh: error messages with Retry.
+5. Open http://localhost:5180/labs/text-processing. Click Sentence, then Process: 4 tokens, no warnings. Choose Quranic Arabic: only 3 policies. In MSA choose remove_diacritics: the result loses its vowel marks, with a warning, and the original stays visible. Clear the box and press Process: a validation error is shown.
 
 Guard tests fail if anything is marked implemented or available. Update them deliberately when real functionality ships.
