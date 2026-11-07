@@ -12,6 +12,7 @@ def test_health_returns_expected_body():
         "status": "healthy",
         "application": "MIZAN",
         "version": "0.1.0",
+        "database": "ok",
     }
 
 
