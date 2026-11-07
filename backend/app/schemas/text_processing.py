@@ -100,3 +100,21 @@ class TextProcessResponse(StrictModel):
     normalization: NormalizationOut
     warnings: list[str]
     metadata: ProcessingMetadata
+
+
+
+class PolicyOut(StrictModel):
+    policy: str
+    kind: str
+    description: str
+    changes: str
+    preserves: str
+    reason: str
+    limitations: str
+    suitable_for_msa: bool
+    suitable_for_quranic: bool
+
+
+class PoliciesResponse(StrictModel):
+    default_policy: str
+    policies: list[PolicyOut]
