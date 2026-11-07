@@ -1,8 +1,8 @@
-from typing import get_args
+﻿from typing import get_args
 
 import pytest
 from fastapi.testclient import TestClient
-
+from app.phonology.vowels import VOWELS
 from app.main import app
 from app.phonology.consonants import CONSONANTS
 from app.schemas.phonology import Place
@@ -27,13 +27,6 @@ def ids(response) -> set[str]:
 
 
 # ---------- list ----------
-
-def test_list_returns_whole_inventory():
-    r = get_sounds()
-    assert r.status_code == 200
-    data = r.json()
-    assert data["count"] == len(data["sounds"]) == len(CONSONANTS)
-
 
 def test_list_records_carry_provenance():
     data = get_sounds().json()
@@ -85,18 +78,8 @@ def test_pharyngealized_false_excludes_emphatics():
     assert len(found) == len(CONSONANTS) - len(EMPHATICS)
 
 
-def test_kind_vowel_is_empty_with_warning():
-    data = get_sounds(kind="vowel").json()
-    assert data["count"] == 0
-    assert data["warnings"]
-
-
 def test_profile_quranic_is_empty():
     assert get_sounds(profile="quranic").json()["count"] == 0
-
-
-def test_profile_msa_returns_everything():
-    assert get_sounds(profile="msa").json()["count"] == len(CONSONANTS)
 
 
 # ---------- search ----------
@@ -237,3 +220,22 @@ def test_every_place_used_by_the_inventory_is_defined():
     data = client.get(f"{BASE}/features").json()
     defined = {v["value"] for v in data["features"][0]["values"]}
     assert {c.features.place for c in CONSONANTS} <= defined
+
+
+
+
+def test_list_returns_whole_inventory():
+    r = get_sounds()
+    assert r.status_code == 200
+    data = r.json()
+    assert data["count"] == len(data["sounds"]) == len(CONSONANTS) + len(VOWELS)
+
+
+def test_kind_vowel_returns_vowels_without_warning():
+    data = get_sounds(kind="vowel").json()
+    assert data["count"] == len(VOWELS)
+    assert data["warnings"] == []
+
+
+def test_profile_msa_returns_everything():
+    assert get_sounds(profile="msa").json()["count"] == len(CONSONANTS) + len(VOWELS)

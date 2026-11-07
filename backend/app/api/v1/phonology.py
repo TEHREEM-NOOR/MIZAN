@@ -1,17 +1,16 @@
-"""Phonology API (M3 Task 5). Read-only."""
+"""Phonology API (M3). Read-only."""
 
 from typing import Annotated
 
 from fastapi import APIRouter, HTTPException, Path, Query
 
-from app.phonology.consonants import get_consonant
 from app.phonology.feature_definitions import (
     PHARYNGEALIZED,
     allowed_values,
     get_definition,
 )
-from app.phonology.queries import search_sounds
-from app.schemas.phonology import Manner, Place, Voicing
+from app.phonology.queries import get_sound_by_id, search_sounds
+from app.schemas.phonology import Manner, Place, Voicing, VowelLength, VowelQuality
 from app.schemas.phonology_api import (
     FeatureOut,
     FeaturesResponse,
@@ -19,7 +18,7 @@ from app.schemas.phonology_api import (
     SoundKind,
     SoundListResponse,
 )
-from app.schemas.sound import SOUND_ID_PATTERN, Consonant
+from app.schemas.sound import SOUND_ID_PATTERN, Sound
 
 router = APIRouter(prefix="/phonology", tags=["phonology"])
 
@@ -37,6 +36,8 @@ def list_sounds(
     manner: Manner | None = None,
     voicing: Voicing | None = None,
     pharyngealized: bool | None = None,
+    quality: VowelQuality | None = None,
+    length: VowelLength | None = None,
     q: Annotated[
         str | None, Query(min_length=1, max_length=32, pattern=r"^\S+$")
     ] = None,
@@ -49,30 +50,29 @@ def list_sounds(
         manner=manner,
         voicing=voicing,
         pharyngealized=pharyngealized,
+        quality=quality,
+        length=length,
         q=q,
         include_realizations=include_realizations,
     )
-    warnings: list[str] = []
-    if kind == "vowel":
-        warnings.append("The vowel inventory is not implemented yet.")
     return SoundListResponse(
         count=len(sounds),
         unverified_count=sum(
             1 for s in sounds if s.provenance.verification == "unverified"
         ),
         notice=NOTICE,
-        warnings=warnings,
+        warnings=[],
         sounds=sounds,
     )
 
 
-@router.get("/sounds/{sound_id}", response_model=Consonant)
+@router.get("/sounds/{sound_id}", response_model=Sound)
 def get_sound(
     sound_id: Annotated[
         str, Path(max_length=64, pattern=SOUND_ID_PATTERN.pattern)
     ],
-) -> Consonant:
-    sound = get_consonant(sound_id)
+):
+    sound = get_sound_by_id(sound_id)
     if sound is None:
         raise HTTPException(status_code=404, detail="Sound not found.")
     return sound

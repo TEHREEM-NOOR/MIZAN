@@ -1,13 +1,10 @@
-"""Phonology schemas (M3). Task 2 adds the consonant feature types.
+"""Phonology feature schemas (M3).
 
-Value lists are explicit on purpose. 'dental' and 'alveolar' are both
-kept because sources disagree about /t/, /d/ and similar sounds; the data
-decides which one a sound uses, with provenance.
+Consonants and vowels have SEPARATE feature schemas because their
+articulatory descriptions need different properties.
 """
 
 from typing import Literal
-
-from pydantic import Field
 
 from app.schemas.base import StrictModel
 
@@ -37,6 +34,11 @@ Manner = Literal[
 
 Voicing = Literal["voiceless", "voiced"]
 
+VowelQuality = Literal["a", "i", "u"]
+VowelLength = Literal["short", "long"]
+VowelHeight = Literal["high", "low"]
+VowelBackness = Literal["front", "central", "back"]
+
 
 class ConsonantFeatures(StrictModel):
     place: Place
@@ -44,3 +46,17 @@ class ConsonantFeatures(StrictModel):
     voicing: Voicing
     # Documented MODELING CHOICE, not an uncontested phonetic analysis.
     pharyngealized: bool = False
+
+
+class VowelFeatures(StrictModel):
+    """Phonological quality and length, plus approximate articulatory dimensions.
+
+    length is a PHONOLOGICAL category (short vs long). It is not a phonetic
+    duration, and no duration values are stored.
+    height and backness are approximate modeling choices.
+    """
+
+    quality: VowelQuality
+    length: VowelLength
+    height: VowelHeight
+    backness: VowelBackness
