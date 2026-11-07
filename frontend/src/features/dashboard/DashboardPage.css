@@ -1,0 +1,114 @@
+.dash-intro {
+  max-width: 720px;
+  color: var(--ink-muted);
+}
+
+.panel {
+  background: var(--white);
+  border: 1px solid var(--sand);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
+  padding: var(--space-5);
+  margin-bottom: var(--space-5);
+}
+
+.panel h2 {
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+.panel p:last-child {
+  margin-bottom: 0;
+}
+
+.summary {
+  display: flex;
+  gap: var(--space-6);
+  flex-wrap: wrap;
+}
+
+.summary-item strong {
+  display: block;
+  font-size: 28px;
+  line-height: 1.1;
+}
+
+.summary-item span {
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.module-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-4);
+}
+
+.module-card {
+  position: relative;
+  display: block;
+  background: var(--ivory);
+  border: 1px solid var(--sand);
+  border-radius: var(--radius-card);
+  padding: var(--space-5);
+  text-decoration: none;
+  color: var(--ink);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.module-card:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+/* Small geometric corner detail, kept subtle. */
+.module-card::after {
+  content: '';
+  position: absolute;
+  top: -14px;
+  inset-inline-end: -14px;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--card-accent);
+  opacity: 0.25;
+  transform: rotate(45deg);
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-3);
+}
+
+.card-number {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  color: var(--white);
+  background: var(--card-accent);
+}
+
+.card-title {
+  font-size: 17px;
+  margin-bottom: var(--space-1);
+}
+
+.card-arabic {
+  font-size: 22px;
+  color: var(--card-accent);
+  margin-bottom: var(--space-2);
+}
+
+.card-desc {
+  font-size: 14px;
+  color: var(--ink-muted);
+  margin: 0;
+}
