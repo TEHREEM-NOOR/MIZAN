@@ -1,0 +1,63 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  margin: 0 0 var(--space-3);
+}
+
+p {
+  margin: 0 0 var(--space-3);
+}
+
+a {
+  color: var(--lapis);
+}
+
+:focus-visible {
+  outline: 3px solid var(--saffron);
+  outline-offset: 2px;
+}
+
+/* Arabic text: always isolated, always right to left. */
+.ar {
+  direction: rtl;
+  unicode-bidi: isolate;
+  font-family: var(--font-arabic-ui);
+}
+
+.ar-scholar {
+  direction: rtl;
+  unicode-bidi: isolate;
+  font-family: var(--font-arabic-scholar);
+  line-height: 1.9;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.ipa {
+  font-family: var(--font-ipa);
+}

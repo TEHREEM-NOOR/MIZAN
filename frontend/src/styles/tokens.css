@@ -1,0 +1,44 @@
+:root {
+  /* Palette (semantic roles in comments) */
+  --teal: #145b59;        /* primary navigation and actions */
+  --lapis: #294c85;       /* linguistic information, research */
+  --emerald: #26765a;     /* success, validation */
+  --terracotta: #bd684d;  /* exceptions, warnings */
+  --saffron: #d6a33e;     /* roots, highlights */
+  --rose: #b96f79;        /* ambiguity, alternatives */
+  --jade: #75a99a;        /* patterns, derivation */
+  --lavender: #9385b7;    /* phonetics, phonology */
+  --parchment: #f2e8d5;   /* reading surfaces */
+  --ivory: #fcfaf4;       /* app background */
+  --ink: #292f35;         /* main text */
+  --sand: #d7c5a6;        /* borders */
+
+  --ink-muted: #5d656d;
+  --white: #ffffff;
+
+  /* Fonts */
+  --font-ui: 'Inter', system-ui, sans-serif;
+  --font-arabic-ui: 'Noto Sans Arabic', 'Inter', sans-serif;
+  --font-arabic-scholar: 'Amiri', 'Noto Sans Arabic', serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-ipa: 'Noto Sans', 'Inter', sans-serif;
+
+  /* Shape and depth */
+  --radius-card: 16px;
+  --radius-control: 10px;
+  --shadow-soft: 0 1px 2px rgba(41, 47, 53, 0.06), 0 4px 12px rgba(41, 47, 53, 0.05);
+  --shadow-hover: 0 2px 4px rgba(41, 47, 53, 0.08), 0 8px 20px rgba(41, 47, 53, 0.09);
+
+  /* Spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  /* Layout */
+  --sidebar-width: 280px;
+  --header-height: 64px;
+}
