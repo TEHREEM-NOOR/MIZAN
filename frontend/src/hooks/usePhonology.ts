@@ -1,4 +1,4 @@
-﻿
+
 import {
   useCallback,
   useEffect,
@@ -288,7 +288,7 @@ export function usePhonology() {
     setFilters({
       kind: 'consonant',
       profile: 'msa',
-      include_realizations: false,
+      include_realizations: true,
     })
 
     selectedSoundId.current = null
