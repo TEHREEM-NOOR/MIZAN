@@ -149,7 +149,7 @@ def orthography_of(ch: str, position: int) -> OrthographicInfo:
         is_letter=family is OrthographicFamily.LETTER,
         is_ordinary_diacritic=category in ORDINARY_DIACRITIC_CATEGORIES,
         is_quranic_specific=category in QURANIC_CATEGORIES,
-        is_arabic_punctuation=category is OrthographicCategory  .ARABIC_PUNCTUATION,
+        is_arabic_punctuation=category is OrthographicCategory.ARABIC_PUNCTUATION,
     )
 
 
