@@ -12,10 +12,10 @@ from app.phonology.feature_definitions import (
 from app.schemas.phonology import ConsonantFeatures, Manner, Place, Voicing
 
 
-def test_place_values_are_exactly_the_ten_documented():
+def test_place_values_are_exactly_the_eleven_documented():
     assert set(get_args(Place)) == {
         "bilabial", "labiodental", "dental", "alveolar", "postalveolar",
-        "palatal", "velar", "uvular", "pharyngeal", "glottal",
+        "palatal", "velar", "labiovelar", "uvular", "pharyngeal", "glottal",
     }
 
 

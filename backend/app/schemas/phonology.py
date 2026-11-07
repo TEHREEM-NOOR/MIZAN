@@ -19,6 +19,7 @@ Place = Literal[
     "postalveolar",
     "palatal",
     "velar",
+    "labiovelar",
     "uvular",
     "pharyngeal",
     "glottal",

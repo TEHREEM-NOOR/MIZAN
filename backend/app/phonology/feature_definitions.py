@@ -43,6 +43,8 @@ _DEFS = [
     _d("place", "postalveolar", "Tongue blade just behind the alveolar ridge."),
     _d("place", "palatal", "Tongue body raised toward the hard palate."),
     _d("place", "velar", "Back of the tongue against the soft palate."),
+        _d("place", "labiovelar", "Simultaneous lip rounding and raising of the back of the tongue toward the soft palate.",
+       "Some analyses treat the Arabic glide /w/ as labial-velar, others as bilabial or velar."),
     _d("place", "uvular", "Back of the tongue near the uvula, further back than velar."),
     _d("place", "pharyngeal", "Tongue root narrowing the pharynx."),
     _d("place", "glottal", "Made at the vocal folds themselves."),
