@@ -28,3 +28,26 @@ class FeatureOut(StrictModel):
 
 class FeaturesResponse(StrictModel):
     features: list[FeatureOut]
+
+
+class FeatureValueRef(StrictModel):
+    sound_id: str
+    value: str
+    description: str | None = None
+
+
+class FeatureComparison(StrictModel):
+    feature: str
+    values: list[FeatureValueRef]
+
+
+class ComparisonResponse(StrictModel):
+    sound_ids: list[str]
+    kinds: list[SoundKind]
+    comparable: bool
+    shared: list[FeatureComparison] = Field(default_factory=list)
+    differing: list[FeatureComparison] = Field(default_factory=list)
+    differing_count: int
+    unverified_count: int
+    notice: str
+    notes: list[str] = Field(default_factory=list)
