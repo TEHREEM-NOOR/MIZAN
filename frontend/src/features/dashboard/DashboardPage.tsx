@@ -1,7 +1,11 @@
+import type { CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { MODULES } from '../../app/modules'
 import BackendStatus from '../../components/BackendStatus'
 import StatusBadge from '../../components/StatusBadge'
+import EnginesPanel from './EnginesPanel'
+import ModelsPanel from './ModelsPanel'
+import ProfilesPanel from './ProfilesPanel'
 import './DashboardPage.css'
 
 export default function DashboardPage() {
@@ -42,7 +46,7 @@ export default function DashboardPage() {
             key={m.id}
             to={`/modules/${m.id}`}
             className="module-card"
-            style={{ '--card-accent': `var(${m.accent})` } as React.CSSProperties}
+            style={{ '--card-accent': `var(${m.accent})` } as CSSProperties}
           >
             <div className="card-top">
               <span className="card-number">{m.number}</span>
@@ -56,6 +60,11 @@ export default function DashboardPage() {
           </Link>
         ))}
       </div>
+
+      <h2 className="section-title">Registries (live from the backend)</h2>
+      <ProfilesPanel />
+      <ModelsPanel />
+      <EnginesPanel />
     </>
   )
 }
