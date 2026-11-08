@@ -66,3 +66,20 @@ Baseline at branch start (main e9c423e): 471 backend tests, 105 frontend tests, 
 - [ ] M4-T08 Backend and frontend integration
 - [x] M4-T09 Testing, documentation, release verification (implemented, all rules unverified; owner verification pending)
 
+
+## Milestone 5: Root-and-Pattern Morphology (branch feature/m5-root-pattern-morphology)
+
+Base: main 655b1c5 (v0.4.0-rc1). Baseline: 727 backend, 123 frontend tests; build and lint clean.
+Scope: MSA only. Verbs first (Forms I-X). Sources: Soudi Ch. 5 and 8, Ryding 2005. All rules unverified until checked.
+
+- [x] M5-T01 Repository and dependency audit (report delivered; awaiting review)
+- [ ] M5-T02 Linguistic research and specification
+- [ ] M5-T03 Data model and shared contracts
+- [ ] M5-T04 Root representation and classification
+- [ ] M5-T05 Pattern representation
+- [ ] M5-T06 Root-pattern combination engine
+- [ ] M5-T07 Derived-form analysis and generation
+- [ ] M5-T08 Backend and frontend integration
+- [ ] M5-T09 Testing, documentation, release verification
+
+Next authorized task: none (waiting for owner review of T01).
