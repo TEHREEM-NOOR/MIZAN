@@ -29,3 +29,5 @@ Manual end-to-end checks:
 5. Open http://localhost:5180/labs/text-processing. Click Sentence, then Process: 4 tokens, no warnings. Choose Quranic Arabic: only 3 policies. In MSA choose remove_diacritics: the result loses its vowel marks, with a warning, and the original stays visible. Clear the box and press Process: a validation error is shown.
 
 Guard tests fail if anything is marked implemented or available. Update them deliberately when real functionality ships.
+## M3 tests
+Backend tests: test_provenance, test_phonology_*, test_sound_schema, test_consonant_inventory, test_vowel_*, test_allophone_*, test_contrast_*, test_knowledge_*. Run all tests inside Docker.

@@ -22,3 +22,5 @@ Modular monolith, run as three Docker containers.
 ## Not yet built
 
 Morphological analysis engines (roots, patterns, lemmas, clitics), the model adapter interface, comparison and evaluation, gold data, Quranic verse data.
+## M3 phonology layer
+backend/app/phonology holds sound data, queries and comparison; backend/app/knowledge holds concepts; schemas live in backend/app/schemas. Frontend lab: frontend/src/features/phonology.

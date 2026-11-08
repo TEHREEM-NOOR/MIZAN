@@ -1,4 +1,4 @@
-"""Arabic orthographic classification (M2.2).
+﻿"""Arabic orthographic classification (M2.2).
 
 Builds on the Unicode layer (character_classifier) and the explicit tables
 in arabic_characters. It describes how a character is used in the Arabic
@@ -80,7 +80,7 @@ _FAMILY: dict[OrthographicCategory, OrthographicFamily] = {
 }
 
 CLASSIFICATION_SOURCE = (
-    "Unicode Arabic blockOrthographicCategoryhart; explicit MIZAN tables "
+    "Unicode Arabic block chart; explicit MIZAN tables "
     "(Quranic grouping is a documented MIZAN decision)"
 )
 

@@ -1,10 +1,16 @@
+
 import { useParams } from 'react-router-dom'
+
 import { MODULES } from '../app/modules'
 import StatusBadge from '../components/StatusBadge'
+import PhonologyPage from './phonology/PhonologyPage'
 
 export default function ModulePage() {
   const { moduleId } = useParams()
-  const module = MODULES.find((m) => m.id === moduleId)
+
+  const module = MODULES.find(
+    (item) => item.id === moduleId,
+  )
 
   if (!module) {
     return (
@@ -15,20 +21,34 @@ export default function ModulePage() {
     )
   }
 
+  // M3: Phonetics and Phonology Lab.
+  if (moduleId === 'phonology') {
+    return <PhonologyPage />
+  }
+
+  // Preserve existing placeholders for other modules.
   return (
     <>
       <h1>
         {module.number}. {module.name}
       </h1>
+
       <p>
-        <span className="ar-scholar" lang="ar" style={{ fontSize: 28 }}>
+        <span
+          className="ar-scholar"
+          lang="ar"
+          style={{ fontSize: 28 }}
+        >
           {module.arabic}
         </span>
       </p>
+
       <p>
         <StatusBadge status={module.status} />
       </p>
+
       <p>{module.description}</p>
+
       <p>This module has not been built yet. No functionality exists here.</p>
     </>
   )
