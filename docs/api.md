@@ -38,3 +38,5 @@ All errors use one shape:
 ```
 
 Codes: `http_error`, `validation_error` (with details), `internal_error` (no internals exposed). Interactive docs: http://localhost:8010/docs
+## Phonology and knowledge endpoints (M3)
+See docs/m3-phonetics-phonology.md for the list. All are read-only GET endpoints and use the standard error shape.
