@@ -15,6 +15,9 @@ from app.schemas.weight_clusters import WeightClass
 SCHEMA_VERSION = "1"
 
 StressStatus = Literal["assigned", "no_rule_available", "failed"]
+FailedStage = Literal["input", "phonotactics", "syllabification"]
+RuleContext = Literal["full", "pause", "both"]
+EvidenceType = Literal["source_supported", "inference"]
 
 
 class StressRule(StrictModel):
@@ -22,10 +25,37 @@ class StressRule(StrictModel):
     kind: Literal["assignment", "scope"]
     title: str = Field(min_length=1)
     description: str = Field(min_length=1)
+    condition: str = Field(min_length=1)
+    context: RuleContext
+    action: str = Field(min_length=1)
+    evidence_type: EvidenceType
     inference: bool
+    source_wording: str | None = None
+    wording_note: str | None = None
+    inference_reasoning: str | None = None
+    can_disable: bool = False
+    limitations: list[str] = Field(default_factory=list)
     profile: ProfileId = "msa"
     provenance: Provenance
     schema_version: str = SCHEMA_VERSION
+
+    @model_validator(mode="after")
+    def _check(self) -> "StressRule":
+        if self.inference != (self.evidence_type == "inference"):
+            raise ValueError("'inference' must match evidence_type.")
+        if self.inference:
+            if not self.inference_reasoning:
+                raise ValueError("An inference rule must record its reasoning.")
+            if not self.can_disable:
+                raise ValueError("An inference rule must be disableable.")
+            if self.source_wording is not None:
+                raise ValueError("An inference rule has no source wording.")
+        else:
+            if not self.source_wording:
+                raise ValueError("A source-supported rule needs source wording.")
+            if self.inference_reasoning:
+                raise ValueError("Only an inference rule carries inference reasoning.")
+        return self
 
 
 class StressSyllable(StrictModel):
@@ -56,10 +86,13 @@ class StressResult(StrictModel):
     marked_ipa: str | None = None
     stressed_index: int | None = Field(default=None, ge=0)
     rule_id: str | None = None
+    failed_stage: FailedStage | None = None
     syllables: list[StressSyllable] = Field(default_factory=list)
     steps: list[StressStep] = Field(default_factory=list)
     issues: list[PhonotacticIssue] = Field(default_factory=list)
     warnings: list[str] = Field(default_factory=list)
+    inference_enabled: bool = True
+    decided_by_inference: bool = False
     inference_rules_used: list[str] = Field(default_factory=list)
     not_implemented: list[str] = Field(default_factory=list)
     notes: list[str] = Field(default_factory=list)
@@ -73,7 +106,11 @@ class StressResult(StrictModel):
         if self.status == "failed":
             if self.word is not None or not has_error:
                 raise ValueError("A failed result has no word and needs an error issue.")
+            if self.failed_stage is None:
+                raise ValueError("A failed result needs failed_stage.")
             return self
+        if self.failed_stage is not None:
+            raise ValueError("Only a failed result carries failed_stage.")
         if self.word is None or has_error:
             raise ValueError("A non-failed result needs a word and no error issues.")
         if self.status == "assigned":
@@ -87,4 +124,6 @@ class StressResult(StrictModel):
                 raise ValueError("no_rule_available results carry no stress.")
             if any(s.stressed for s in self.syllables):
                 raise ValueError("no_rule_available results must not mark a syllable.")
+            if self.decided_by_inference:
+                raise ValueError("A result without stress cannot be decided by inference.")
         return self

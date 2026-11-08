@@ -40,3 +40,11 @@ All errors use one shape:
 Codes: `http_error`, `validation_error` (with details), `internal_error` (no internals exposed). Interactive docs: http://localhost:8010/docs
 ## Phonology and knowledge endpoints (M3)
 See docs/m3-phonetics-phonology.md for the list. All are read-only GET endpoints and use the standard error shape.
+
+## Syllable endpoints (M4)
+| Method | Path | Purpose |
+|---|---|---|
+| POST | /syllable/analyze | Full MSA pipeline: phonotactics, syllables, weight, clusters, stress |
+| GET | /syllable/rules | All M4 rules with evidence type and verification |
+
+Request: {"input_kind": "arabic|ipa|sound_ids", "text": "...", "sound_ids": [...], "form": "full|pause", "use_inference": true}. Rule or input failures return 200 with success=false and failed_stage; malformed requests return 422.

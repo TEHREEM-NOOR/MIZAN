@@ -64,4 +64,5 @@ Baseline at branch start (main e9c423e): 471 backend tests, 105 frontend tests, 
 - [ ] M4-T06 Syllable weight and consonant clusters
 - [ ] M4-T07 Stress engine
 - [ ] M4-T08 Backend and frontend integration
-- [ ] M4-T09 Testing, documentation, release verification
+- [x] M4-T09 Testing, documentation, release verification (implemented, all rules unverified; owner verification pending)
+
