@@ -31,3 +31,8 @@ Manual end-to-end checks:
 Guard tests fail if anything is marked implemented or available. Update them deliberately when real functionality ships.
 ## M3 tests
 Backend tests: test_provenance, test_phonology_*, test_sound_schema, test_consonant_inventory, test_vowel_*, test_allophone_*, test_contrast_*, test_knowledge_*. Run all tests inside Docker.
+
+## M4 tests
+Backend: test_phonotactics, test_syllable_representation, test_syllabification, test_weight_clusters, test_stress, test_stress_refinement, test_syllable_api. Frontend: services/syllable.test.ts, hooks/useSyllable.test.ts, features/syllable/SyllablePage.test.tsx.
+Engine tests use constructed sound-id shapes. Linguistic validation tests with Ryding examples are NOT written yet: they need the owner to confirm each example first.
+Reusable audit: powershell -ExecutionPolicy Bypass -File scripts\audit.ps1 -Milestone M4

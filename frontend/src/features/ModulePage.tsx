@@ -1,9 +1,10 @@
-
+﻿
 import { useParams } from 'react-router-dom'
 
 import { MODULES } from '../app/modules'
 import StatusBadge from '../components/StatusBadge'
 import PhonologyPage from './phonology/PhonologyPage'
+import SyllablePage from './syllable/SyllablePage'
 
 export default function ModulePage() {
   const { moduleId } = useParams()
@@ -24,6 +25,11 @@ export default function ModulePage() {
   // M3: Phonetics and Phonology Lab.
   if (moduleId === 'phonology') {
     return <PhonologyPage />
+  }
+
+  // M4: Phonotactics, Syllable and Stress Lab.
+  if (moduleId === 'syllable') {
+    return <SyllablePage />
   }
 
   // Preserve existing placeholders for other modules.
@@ -53,3 +59,4 @@ export default function ModulePage() {
     </>
   )
 }
+

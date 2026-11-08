@@ -51,3 +51,18 @@ Status: implemented, NOT verified against sources. Details: docs/m3-phonetics-ph
 - [x] Frontend lab at /modules/phonology
 - [ ] Source verification of all records (blocks completion)
 - [ ] Merge to main and tag
+
+## Milestone 4: Phonotactics, Syllable and Stress (branch feature/m4-phonotactics-syllable-stress)
+
+Baseline at branch start (main e9c423e): 471 backend tests, 105 frontend tests, build and lint clean.
+
+- [x] M4-T01 Repository and M3 architecture audit (baseline: 471 backend, 105 frontend tests; build and lint clean)
+- [ ] M4-T02 Linguistic research and specification
+- [ ] M4-T03 Phonotactic knowledge model
+- [ ] M4-T04 Syllable representation
+- [ ] M4-T05 Syllabification engine
+- [ ] M4-T06 Syllable weight and consonant clusters
+- [ ] M4-T07 Stress engine
+- [ ] M4-T08 Backend and frontend integration
+- [x] M4-T09 Testing, documentation, release verification (implemented, all rules unverified; owner verification pending)
+
