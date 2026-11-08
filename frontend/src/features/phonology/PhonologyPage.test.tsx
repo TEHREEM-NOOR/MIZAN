@@ -18,6 +18,15 @@ vi.mock('../../services/allophones', () => ({
   }),
 }))
 
+vi.mock('../../services/contrasts', () => ({
+  getContrasts: vi.fn().mockResolvedValue({
+    count: 0,
+    notice: '',
+    statuses: [],
+    contrasts: [],
+  }),
+}))
+
 const provenance = {
   evidence_status: 'generalization' as const,
   verification: 'unverified' as const,

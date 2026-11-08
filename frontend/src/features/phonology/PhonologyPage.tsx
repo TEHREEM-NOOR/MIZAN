@@ -15,7 +15,7 @@ import type {
   VowelQuality,
 } from '../../services/phonology'
 import AllophonePanel from './AllophonePanel'
-
+import ContrastPanel from './ContrastPanel'
 import './PhonologyPage.css'
 
 const PLACES: Place[] = [
@@ -771,6 +771,8 @@ export default function PhonologyPage() {
       />
 
       <AllophonePanel />
+
+      <ContrastPanel />
 
       {featuresStatus === 'error' && (
         <div className="phon-error" role="alert">
