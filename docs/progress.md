@@ -1,4 +1,4 @@
-﻿# Progress log
+# Progress log
 
 ## Milestone 1
 
@@ -73,8 +73,8 @@ Base: main 655b1c5 (v0.4.0-rc1). Baseline: 727 backend, 123 frontend tests; buil
 Scope: MSA only. Verbs first (Forms I-X). Sources: Soudi Ch. 5 and 8, Ryding 2005. All rules unverified until checked.
 
 - [x] M5-T01 Repository and dependency audit (report delivered; awaiting review)
-- [ ] M5-T02 Linguistic research and specification
-- [ ] M5-T03 Data model and shared contracts
+- [~] M5-T02 Linguistic research and specification (draft from Ch. 5 only; unverified; not yet in repo)
+- [~] M5-T03 Data model and shared contracts (contracts and 26 tests Docker-verified; unreviewed; all linguistic content unverified)
 - [ ] M5-T04 Root representation and classification
 - [ ] M5-T05 Pattern representation
 - [ ] M5-T06 Root-pattern combination engine
