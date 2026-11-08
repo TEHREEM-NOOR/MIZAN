@@ -9,6 +9,15 @@ vi.mock('../../hooks/usePhonology', () => ({
   usePhonology: vi.fn(),
 }))
 
+vi.mock('../../services/allophones', () => ({
+  getAllophones: vi.fn().mockResolvedValue({
+    count: 0,
+    notice: '',
+    statuses: [],
+    allophones: [],
+  }),
+}))
+
 const provenance = {
   evidence_status: 'generalization' as const,
   verification: 'unverified' as const,
