@@ -5,6 +5,7 @@ from app.api.v1 import (
     contrasts,
     engines,
     health,
+    knowledge,
     models,
     phonology,
     profiles,
@@ -20,3 +21,4 @@ api_router.include_router(text_processing.router)
 api_router.include_router(phonology.router)
 api_router.include_router(allophones.router)
 api_router.include_router(contrasts.router)
+api_router.include_router(knowledge.router)

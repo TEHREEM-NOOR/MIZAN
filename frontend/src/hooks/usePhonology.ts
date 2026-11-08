@@ -297,6 +297,7 @@ export function usePhonology() {
     void loadFeatures()
   }, [loadFeatures])
 
+  /* eslint-disable react-hooks/exhaustive-deps */
   useEffect(() => {
     return () => {
       inventoryRequestId.current++

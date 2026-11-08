@@ -27,6 +27,14 @@ vi.mock('../../services/contrasts', () => ({
   }),
 }))
 
+vi.mock('../../services/knowledge', () => ({
+  getConcepts: vi.fn().mockResolvedValue({
+    count: 0,
+    notice: '',
+    concepts: [],
+  }),
+}))
+
 const provenance = {
   evidence_status: 'generalization' as const,
   verification: 'unverified' as const,

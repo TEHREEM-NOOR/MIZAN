@@ -16,8 +16,9 @@ import type {
 } from '../../services/phonology'
 import AllophonePanel from './AllophonePanel'
 import ContrastPanel from './ContrastPanel'
-import './PhonologyPage.css'
+import ConceptPanel from './ConceptPanel'
 
+import './PhonologyPage.css'
 const PLACES: Place[] = [
   'bilabial', 'labiodental', 'dental', 'alveolar', 'postalveolar',
   'palatal', 'velar', 'labiovelar', 'uvular', 'pharyngeal', 'glottal',
@@ -773,6 +774,7 @@ export default function PhonologyPage() {
       <AllophonePanel />
 
       <ContrastPanel />
+      <ConceptPanel />
 
       {featuresStatus === 'error' && (
         <div className="phon-error" role="alert">
