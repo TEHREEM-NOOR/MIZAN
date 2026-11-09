@@ -5,6 +5,7 @@ import { MODULES } from '../app/modules'
 import StatusBadge from '../components/StatusBadge'
 import PhonologyPage from './phonology/PhonologyPage'
 import SyllablePage from './syllable/SyllablePage'
+import RootPatternPage from './root-pattern/RootPatternPage'
 
 export default function ModulePage() {
   const { moduleId } = useParams()
@@ -30,6 +31,10 @@ export default function ModulePage() {
   // M4: Phonotactics, Syllable and Stress Lab.
   if (moduleId === 'syllable') {
     return <SyllablePage />
+  }
+    // M5: Root-and-Pattern Engine.
+  if (moduleId === 'roots') {
+    return <RootPatternPage />
   }
 
   // Preserve existing placeholders for other modules.

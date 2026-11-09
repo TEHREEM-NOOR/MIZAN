@@ -83,3 +83,13 @@ Scope: MSA only. Verbs first (Forms I-X). Sources: Soudi Ch. 5 and 8, Ryding 200
 - [ ] M5-T09 Testing, documentation, release verification
 
 Next authorized task: none (waiting for owner review of T01).
+
+Task scheme revised by owner: five tasks. Legacy T01-T05 = M5-T1; legacy T06 = M5-T2; T07 = M5-T3; T08 = M5-T4; T09 = M5-T5.
+Correction: the M5-T02 spec is in the repo (commit a3bcd78); the earlier "not yet in repo" line is stale.
+- [x] M5-T1 Foundations: repeated_placement and template_consonant element kinds, explicit classification failure (RootClassificationError), Measure X imperative epenthesis. Tested (119 targeted tests). Linguistically unverified.
+- [x] M5-T2 Combination engine (backend/app/root_pattern/combination.py). Sound roots only. Tested (21 tests). Unverified.
+- [x] M5-T3 Generation and recognition (derivation.py, recognition.py). Vocalized single words only. Tested. Unverified.
+- [~] M5-T4 API and frontend. Backend API tested (891 backend tests in the full suite). Frontend service, hook, page, CSS, tests and routing written; NOT yet compiled, linted or run.
+- [ ] M5-T5 Verification, regression, documentation, release readiness: in progress.
+Owner decision 2026-11-09: "MSA" = Modern Standard Arabic, the only profile in M5; the source's "Standard Arabic" is treated as MSA by decision, not verified.
+Next authorized task: none beyond M5-T5; no merge, tag or push without owner approval.
