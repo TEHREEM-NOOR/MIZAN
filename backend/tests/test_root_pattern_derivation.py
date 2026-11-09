@@ -109,6 +109,7 @@ def test_ambiguity_flag_matches_candidate_count():
     result = analyze(K + FATHA + T + FATHA + B , acknowledge_unverified=True)
     assert result.success and result.ambiguous == (len(result.candidates) > 1)
     assert all("Unverified" in c.explanation for c in result.candidates)
+    assert [(c.measure_id, c.stem_type) for c in result.candidates] == [("I", "perfective_active")]
 
 
 def test_kasra_constant_used():
