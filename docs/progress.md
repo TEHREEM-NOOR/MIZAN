@@ -75,7 +75,7 @@ Scope: MSA only. Verbs first (Forms I-X). Sources: Soudi Ch. 5 and 8, Ryding 200
 - [x] M5-T01 Repository and dependency audit (report delivered; awaiting review)
 - [~] M5-T02 Linguistic research and specification (draft from Ch. 5 only; unverified; not yet in repo)
 - [~] M5-T03 Data model and shared contracts (contracts and 26 tests Docker-verified; unreviewed; all linguistic content unverified)
-- [ ] M5-T04 Root representation and classification
+- [~] M5-T04 Root representation and classification (classification rules and 31 tests Docker-verified; unreviewed; all rules unverified)
 - [ ] M5-T05 Pattern representation
 - [ ] M5-T06 Root-pattern combination engine
 - [ ] M5-T07 Derived-form analysis and generation
