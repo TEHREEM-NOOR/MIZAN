@@ -177,8 +177,8 @@ def test_initial_epenthesis_is_stem_specific():
         "VII": {"perfective_active"},
         "VIII": {"perfective_active"},
         "IX": {"perfective_active"},
-        "X": {"perfective_active"},
-    }
+        "X": {"perfective_active", "imperative"},
+                }
 
     for measure_id, expected_stems in expected.items():
         entry = entries[measure_id]

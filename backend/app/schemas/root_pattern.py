@@ -67,29 +67,42 @@ class Root(StrictModel):
     def arity(self) -> int:
         return len(self.radicals)
 
-
 class TemplateElement(StrictModel):
-    kind: Literal["radical", "vowel", "affix"]
+    kind: Literal["radical", "vowel", "affix", "template_consonant"]
     radical_index: int | None = Field(default=None, ge=1, le=4)
-    geminate: bool = False  # radical only
+    geminate: bool = False            # radical only: this slot is geminated
+    repeated_placement: bool = False  # radical only: C(n) placed again; NOT gemination
     vowel: VowelQuality | None = None
-    affix: str | None = None  # Arabic letters, e.g. the infix t
+    affix: str | None = None          # encoded as an affix (unverified encoding choice)
+    consonant: str | None = None      # consonantal template material, no affix claim
 
     @model_validator(mode="after")
     def _check_kind(self) -> "TemplateElement":
         if self.kind == "radical":
-            if self.radical_index is None or self.vowel or self.affix:
+            if self.radical_index is None or self.vowel or self.affix or self.consonant:
                 raise ValueError("A radical element needs only radical_index.")
-        else:
-            if self.radical_index is not None or self.geminate:
-                raise ValueError("Only radical elements take radical_index or geminate.")
-            if self.kind == "vowel" and (self.vowel is None or self.affix):
+            if self.geminate and self.repeated_placement:
+                raise ValueError(
+                    "geminate and repeated_placement are distinct; one element cannot be both."
+                )
+            return self
+        if self.radical_index is not None or self.geminate or self.repeated_placement:
+            raise ValueError(
+                "Only radical elements take radical_index, geminate or repeated_placement."
+            )
+        if self.kind == "vowel":
+            if self.vowel is None or self.affix or self.consonant:
                 raise ValueError("A vowel element needs only a vowel.")
-            if self.kind == "affix":
-                if not self.affix or self.vowel:
-                    raise ValueError("An affix element needs only an affix.")
-                if not all(is_arabic_letter(ch) for ch in self.affix):
-                    raise ValueError("An affix must consist of Arabic letters.")
+        elif self.kind == "affix":
+            if not self.affix or self.vowel or self.consonant:
+                raise ValueError("An affix element needs only an affix.")
+            if not all(is_arabic_letter(ch) for ch in self.affix):
+                raise ValueError("An affix must consist of Arabic letters.")
+        else:  # template_consonant
+            if not self.consonant or self.vowel or self.affix:
+                raise ValueError("A template_consonant element needs only a consonant.")
+            if not all(is_arabic_letter(ch) for ch in self.consonant):
+                raise ValueError("A template consonant must consist of Arabic letters.")
         return self
 
 
@@ -107,11 +120,27 @@ class StemTemplate(StrictModel):
 
     @model_validator(mode="after")
     def _check_radicals(self) -> "StemTemplate":
-        indices = [e.radical_index for e in self.elements if e.kind == "radical"]
         expected = list(range(1, (4 if self.measure_id.startswith("Q") else 3) + 1))
-        if indices != expected:
+        seen: set[int] = set()
+        first_order: list[int] = []
+        indices: list[int] = []
+        for element in self.elements:
+            if element.kind != "radical":
+                continue
+            index = element.radical_index
+            indices.append(index)
+            if index in seen:
+                if not element.repeated_placement:
+                    first_order.append(-index)   # forces the error below
+            else:
+                if element.repeated_placement:
+                    first_order.append(-index)
+                seen.add(index)
+                first_order.append(index)
+        if first_order != expected:
             raise ValueError(
-                f"Radical slots must be {expected} in order, each exactly once; got {indices}."
+                f"Radical slots must be {expected} in order, each exactly once "
+                f"unless marked repeated_placement; got {indices}."
             )
         return self
 

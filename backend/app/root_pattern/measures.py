@@ -429,7 +429,7 @@ _ENTRIES: tuple[MeasureEntry, ...] = (
         ],
         surface_operations=[
             _epenthesis(
-                ["perfective_active"],
+                ["perfective_active", "imperative"],
                 "Proposed initial epenthetic vowel before the "
                 "initial consonant cluster.",
                 [
@@ -564,9 +564,12 @@ def template_notation(template: StemTemplate) -> str:
             parts.append(
                 f"C{element.radical_index}"
                 + ("~" if element.geminate else "")
+                + ("^r" if element.repeated_placement else "")
             )
         elif element.kind == "vowel":
             parts.append(_VOWEL_DISPLAY[element.vowel])
+        elif element.kind == "template_consonant":
+            parts.append(element.consonant)
         else:
             parts.append(
                 _AFFIX_DISPLAY.get(element.affix, element.affix)

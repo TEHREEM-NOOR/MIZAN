@@ -147,8 +147,23 @@ def classify_root(root: Root) -> RootClassification:
         rules_applied=sorted(applied), issues=issues, **base)
 
 
+
+class RootClassificationError(ValueError):
+    """Raised when a root cannot be classified; carries the full result."""
+
+    def __init__(self, result: RootClassification) -> None:
+        self.result = result
+        super().__init__("; ".join(i.message for i in result.issues) or "Classification failed.")
+
+
 def apply_classification(root: Root) -> Root:
-    """Return a new Root with root_class set. Radicals are unchanged."""
+    """Return a new Root with root_class set. Radicals are unchanged.
+
+    Raises RootClassificationError on failure. A mixed root returns the
+    summary class 'unclassified'; use classify_root for the full property list.
+    """
     result = classify_root(root)
+    if not result.success:
+        raise RootClassificationError(result)
     return Root(radicals=list(root.radicals), root_class=result.root_class,
                 profile=root.profile)
