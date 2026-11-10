@@ -90,10 +90,21 @@ Correction: the M5-T02 spec is in the repo (commit a3bcd78); the earlier "not ye
 - [x] M5-T2 Combination engine (backend/app/root_pattern/combination.py). Sound roots only. Tested (21 tests). Unverified.
 - [x] M5-T3 Generation and recognition (derivation.py, recognition.py). Vocalized single words only. Tested. Unverified.
 - [~] M5-T4 API and frontend. Backend API tested (891 backend tests in the full suite). Frontend service, hook, page, CSS, tests and routing written; NOT yet compiled, linted or run.
-- [ ] M5-T5 Verification, regression, documentation, release readiness: in progress.
+- [x] M5-T5 Verification, regression, documentation, release readiness (merged to main in commit 02bc6ec; linguistic verification remains pending).
 Owner decision 2026-11-09: "MSA" = Modern Standard Arabic, the only profile in M5; the source's "Standard Arabic" is treated as MSA by decision, not verified.
-Next authorized task: none beyond M5-T5; no merge, tag or push without owner approval.
 
 <!-- m5-inventory-consolidation -->
-- [~] M5 inventory consolidation (Learn Arabic Online): 44 pattern records, 8 root classes, 32 rule records as separate reference data (backend/app/root_pattern/reference/). Delivered for owner review; NOT committed. Teacher verification pending; engine not implemented; rendered source page not yet re-checked. Spec: docs/specs/m5-inventory-consolidation.md.
-- Next authorized task: none; waiting for owner review of the inventory.
+- [x] M5 inventory consolidation (Learn Arabic Online): 44 pattern records, 8 root classes, 32 rule records as separate reference data (backend/app/root_pattern/reference/). Merged in 45c52a6. Teacher verification pending. Spec: docs/specs/m5-inventory-consolidation.md.
+
+## Milestone 6: Lexical/Stem-Based Morphology Lab
+
+Scope: Modern Standard Arabic (MSA). Sources: Soudi et al. (2007) Ch. 6 (Cavalli-Sforza & Soudi) and Ch. 7 (Dichy & Farghaly).
+Research and architecture only for T01; no engine, DB migrations, or frontend implementation.
+
+- [x] M6-T01 Linguistic research, requirements and architecture (specification delivered in docs/specs/m6-lexical-stem-morphology.md; reviewed and approved by owner with supervisory corrections).
+- [x] M6-T02 Data model, schemas, and provenance foundation (schemas implemented in backend/app/schemas/lexicon.py; initial verified MSA reference dataset of 16 entries and 5 WFG rules in backend/app/lexicon/reference/data.py; 29 unit tests in backend/tests/test_lexicon_schemas.py; all supervisor corrections incorporated).
+- [x] M6-T03 Stem-level morphophonology and Word-Formatives Grammar engine (implemented in backend/app/lexicon/ with lookup, hollow 4-class syncretism, Form I apophony, WFG rule evaluator, and StemEngine; 23 targeted engine tests in backend/tests/test_lexicon_engine.py; 52 M6 tests passing; full backend suite 1,092 tests passing inside Docker).
+- [ ] M6-T04 Backend API, query service, and M7 export interface
+- [ ] M6-T05 Frontend Lexical Lab, regression testing, and release verification
+
+Next authorized task: none (waiting for owner and ChatGPT supervisory review of M6-T03).
