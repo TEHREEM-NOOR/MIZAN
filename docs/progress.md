@@ -93,3 +93,7 @@ Correction: the M5-T02 spec is in the repo (commit a3bcd78); the earlier "not ye
 - [ ] M5-T5 Verification, regression, documentation, release readiness: in progress.
 Owner decision 2026-11-09: "MSA" = Modern Standard Arabic, the only profile in M5; the source's "Standard Arabic" is treated as MSA by decision, not verified.
 Next authorized task: none beyond M5-T5; no merge, tag or push without owner approval.
+
+<!-- m5-inventory-consolidation -->
+- [~] M5 inventory consolidation (Learn Arabic Online): 44 pattern records, 8 root classes, 32 rule records as separate reference data (backend/app/root_pattern/reference/). Delivered for owner review; NOT committed. Teacher verification pending; engine not implemented; rendered source page not yet re-checked. Spec: docs/specs/m5-inventory-consolidation.md.
+- Next authorized task: none; waiting for owner review of the inventory.

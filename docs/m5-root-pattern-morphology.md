@@ -23,3 +23,9 @@ Status: IMPLEMENTED, NOT SOURCE-VERIFIED. Every template, rule and output is unv
 4. Measure X imperative epenthesis is a generalization.
 5. "Standard Arabic" = MSA is an owner decision, not a verified claim.
 Software tests establish behavior, not linguistic truth.
+<!-- m5-inventory-consolidation -->
+## Consolidated pattern inventory (Learn Arabic Online)
+Added after the engine work: a separate reference dataset of 44 pattern records (6 Form I classes, Forms II-XV, 20 resembling patterns, QI-QIV), 8 root classes and 32 morphophonological rule records. Reference data only: the engine, API and the 19-measure catalogue are unchanged and not wired to it.
+- Every form keeps source_form, normalized_form and an explicit diff; repeated radical placement is separate from gemination; status has five independent dimensions (source, owner_scope, teacher, transcription, engine).
+- All records: teacher pending, engine not_implemented. 15 pattern records are transcription uncertain.
+- Details, limits and deferred engine changes: docs/specs/m5-inventory-consolidation.md.
