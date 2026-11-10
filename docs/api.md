@@ -48,3 +48,16 @@ See docs/m3-phonetics-phonology.md for the list. All are read-only GET endpoints
 | GET | /syllable/rules | All M4 rules with evidence type and verification |
 
 Request: {"input_kind": "arabic|ipa|sound_ids", "text": "...", "sound_ids": [...], "form": "full|pause", "use_inference": true}. Rule or input failures return 200 with success=false and failed_stage; malformed requests return 422.
+
+
+## Root-and-pattern (M5, MSA, all output unverified)
+
+| Method | Path | Purpose |
+|---|---|---|
+| GET | /root-pattern/measures | 19 measure records with status, notations, unresolved items |
+| GET | /root-pattern/classification-rules | The 10 classification rules |
+| POST | /root-pattern/classify | Classify a root `{radicals}` |
+| POST | /root-pattern/generate | Generate stems `{radicals, measure_id, lexical_vowel?, acknowledge_unverified}`; 404 for an unknown measure |
+| POST | /root-pattern/analyze | Recognise a vocalized stem `{text, acknowledge_unverified}` |
+
+Generation and recognition fail unless `acknowledge_unverified` is true. Invalid input returns 422.

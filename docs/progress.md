@@ -1,4 +1,4 @@
-﻿# Progress log
+# Progress log
 
 ## Milestone 1
 
@@ -66,3 +66,34 @@ Baseline at branch start (main e9c423e): 471 backend tests, 105 frontend tests, 
 - [ ] M4-T08 Backend and frontend integration
 - [x] M4-T09 Testing, documentation, release verification (implemented, all rules unverified; owner verification pending)
 
+
+## Milestone 5: Root-and-Pattern Morphology (branch feature/m5-root-pattern-morphology)
+
+Base: main 655b1c5 (v0.4.0-rc1). Baseline: 727 backend, 123 frontend tests; build and lint clean.
+Scope: MSA only. Verbs first (Forms I-X). Sources: Soudi Ch. 5 and 8, Ryding 2005. All rules unverified until checked.
+
+- [x] M5-T01 Repository and dependency audit (report delivered; awaiting review)
+- [~] M5-T02 Linguistic research and specification (draft from Ch. 5 only; unverified; not yet in repo)
+- [~] M5-T03 Data model and shared contracts (contracts and 26 tests Docker-verified; unreviewed; all linguistic content unverified)
+- [~] M5-T04 Root representation and classification (classification rules and 31 tests Docker-verified; unreviewed; all rules unverified)
+- [~] M5-T05 Pattern representation (12 measures, 37 templates, 42 tests Docker-verified; unreviewed; all templates unverified)
+- [ ] M5-T06 Root-pattern combination engine
+- [ ] M5-T07 Derived-form analysis and generation
+- [ ] M5-T08 Backend and frontend integration
+- [ ] M5-T09 Testing, documentation, release verification
+
+Next authorized task: none (waiting for owner review of T01).
+
+Task scheme revised by owner: five tasks. Legacy T01-T05 = M5-T1; legacy T06 = M5-T2; T07 = M5-T3; T08 = M5-T4; T09 = M5-T5.
+Correction: the M5-T02 spec is in the repo (commit a3bcd78); the earlier "not yet in repo" line is stale.
+- [x] M5-T1 Foundations: repeated_placement and template_consonant element kinds, explicit classification failure (RootClassificationError), Measure X imperative epenthesis. Tested (119 targeted tests). Linguistically unverified.
+- [x] M5-T2 Combination engine (backend/app/root_pattern/combination.py). Sound roots only. Tested (21 tests). Unverified.
+- [x] M5-T3 Generation and recognition (derivation.py, recognition.py). Vocalized single words only. Tested. Unverified.
+- [~] M5-T4 API and frontend. Backend API tested (891 backend tests in the full suite). Frontend service, hook, page, CSS, tests and routing written; NOT yet compiled, linted or run.
+- [ ] M5-T5 Verification, regression, documentation, release readiness: in progress.
+Owner decision 2026-11-09: "MSA" = Modern Standard Arabic, the only profile in M5; the source's "Standard Arabic" is treated as MSA by decision, not verified.
+Next authorized task: none beyond M5-T5; no merge, tag or push without owner approval.
+
+<!-- m5-inventory-consolidation -->
+- [~] M5 inventory consolidation (Learn Arabic Online): 44 pattern records, 8 root classes, 32 rule records as separate reference data (backend/app/root_pattern/reference/). Delivered for owner review; NOT committed. Teacher verification pending; engine not implemented; rendered source page not yet re-checked. Spec: docs/specs/m5-inventory-consolidation.md.
+- Next authorized task: none; waiting for owner review of the inventory.

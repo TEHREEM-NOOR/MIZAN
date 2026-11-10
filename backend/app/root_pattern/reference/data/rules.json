@@ -1,0 +1,1963 @@
+{
+ "schema_version": "1",
+ "dataset_id": "mizan.m5.morphophonological_rules",
+ "dataset_version": "1.0.0",
+ "families": [
+  {
+   "family": "hamza",
+   "arabic_name": "\u062a\u062e\u0641\u064a\u0641 \u0627\u0644\u0647\u0645\u0632\u0629",
+   "english_name": "Hamza",
+   "extraction_status": "pending_source_extraction",
+   "note": "Article text was not supplied to this work; no rule of this family is recorded, and none is invented. Related paradigm-specific record present: MR-IV-02 (pattern hamza of Form IV)."
+  },
+  {
+   "family": "assimilated",
+   "arabic_name": "\u0627\u0644\u0645\u062b\u0627\u0644",
+   "english_name": "Assimilated",
+   "extraction_status": "pending_source_extraction",
+   "note": "Article text was not supplied to this work; no rule of this family is recorded, and none is invented. Related paradigm-specific records present: MR-VIII-01, MR-VIII-02."
+  },
+  {
+   "family": "hollow",
+   "arabic_name": "\u0627\u0644\u0623\u062c\u0648\u0641",
+   "english_name": "Hollow",
+   "extraction_status": "pending_source_extraction",
+   "note": "Article text was not supplied to this work; no rule of this family is recorded, and none is invented. Related paradigm-specific records present: MR-IV-01, MR-II-02, MR-X-01 (verbal nouns)."
+  },
+  {
+   "family": "deficient",
+   "arabic_name": "\u0627\u0644\u0646\u0627\u0642\u0635",
+   "english_name": "Deficient",
+   "extraction_status": "pending_source_extraction",
+   "note": "Article text was not supplied to this work; no rule of this family is recorded, and none is invented."
+  },
+  {
+   "family": "doubled_geminate",
+   "arabic_name": "\u0627\u0644\u0645\u0636\u0627\u0639\u0641 / \u0627\u0644\u0625\u062f\u063a\u0627\u0645",
+   "english_name": "Doubled / gemination",
+   "extraction_status": "summary_only",
+   "note": "Seven rules recorded from the owner's one-line summaries plus the jussive/imperative alternatives placeholder; article detail pending."
+  },
+  {
+   "family": "lafeef",
+   "arabic_name": "\u0627\u0644\u0644\u0641\u064a\u0641",
+   "english_name": "Combined weak (lafeef)",
+   "extraction_status": "pending_source_extraction",
+   "note": "Article text was not supplied to this work; no rule of this family is recorded, and none is invented. No order of independent weak-radical rules is assumed."
+  },
+  {
+   "family": "paradigm_specific",
+   "arabic_name": null,
+   "english_name": "Paradigm-specific rules",
+   "extraction_status": "extracted_from_supplied_reference",
+   "note": "Source summaries from the 'Paradigm Specific Rules' section of the extraction reference (section 8); not yet executable rules."
+  }
+ ],
+ "rules": [
+  {
+   "rule_id": "MR-FI-01",
+   "arabic_name": null,
+   "english_name": "Form I class a-a: throat-letter tendency",
+   "family": "paradigm_specific",
+   "kind": "lexical_tendency",
+   "description": "`\u0641\u064e\u0639\u064e\u0644\u064e / \u064a\u064e\u0641\u0652\u0639\u064e\u0644`: the source says most verbs have either their first or second base letter among the six throat letters: \u0621\u060c \u0647\u060c \u0639\u060c \u062d\u060c \u063a\u060c \u062e.",
+   "preconditions": [],
+   "affected_positions": [],
+   "underlying_form": null,
+   "resulting_form": null,
+   "required_environment": [
+    "C1 or C2 is one of the six throat letters (as listed by the source)"
+   ],
+   "affected_pattern_ids": [
+    "I-3"
+   ],
+   "affected_stem_categories": [],
+   "related_root_classes": [],
+   "operations": [],
+   "exceptions": [],
+   "ordering": {
+    "basis": "not_stated",
+    "depends_on": [],
+    "note": null
+   },
+   "examples": [],
+   "scope": [
+    "M6"
+   ],
+   "scope_note": "A lexical tendency about which roots take this vowel class; per-root selection is lexical (M6). Not a generation rule.",
+   "source_ref": {
+    "url": "https://www.learnarabiconline.com/verbal-paradigms/",
+    "section_heading": "Paradigm Specific Rules",
+    "table_locator": "Form I classes",
+    "extraction_reference": "MIZAN_M5_Verbal_Pattern_Inventory_Reference.md section 8"
+   },
+   "status": {
+    "source": "verified_against_LAO",
+    "owner_scope": "not_assessed",
+    "teacher": "pending",
+    "transcription": "certain",
+    "engine": "not_implemented"
+   },
+   "unresolved": [
+    "The source says 'most verbs'; whether this is a categorical restriction or a tendency is not settled (reference section 11 item 6). Recorded as a tendency."
+   ]
+  },
+  {
+   "rule_id": "MR-FI-02",
+   "arabic_name": null,
+   "english_name": "Form I class u-u: quality-denoting intransitive",
+   "family": "paradigm_specific",
+   "kind": "lexical_tendency",
+   "description": "`\u0641\u064e\u0639\u064f\u0644\u064e / \u064a\u064e\u0641\u0652\u0639\u064f\u0644`: the source describes these as intransitive and quality-denoting.",
+   "preconditions": [],
+   "affected_positions": [],
+   "underlying_form": null,
+   "resulting_form": null,
+   "required_environment": [],
+   "affected_pattern_ids": [
+    "I-6"
+   ],
+   "affected_stem_categories": [],
+   "related_root_classes": [],
+   "operations": [],
+   "exceptions": [],
+   "ordering": {
+    "basis": "not_stated",
+    "depends_on": [],
+    "note": null
+   },
+   "examples": [],
+   "scope": [
+    "M6"
+   ],
+   "scope_note": "Semantic/lexical description of the class; not a stem operation.",
+   "source_ref": {
+    "url": "https://www.learnarabiconline.com/verbal-paradigms/",
+    "section_heading": "Paradigm Specific Rules",
+    "table_locator": "Form I classes",
+    "extraction_reference": "MIZAN_M5_Verbal_Pattern_Inventory_Reference.md section 8"
+   },
+   "status": {
+    "source": "verified_against_LAO",
+    "owner_scope": "not_assessed",
+    "teacher": "pending",
+    "transcription": "certain",
+    "engine": "not_implemented"
+   },
+   "unresolved": []
+  },
+  {
+   "rule_id": "MR-FI-03",
+   "arabic_name": null,
+   "english_name": "Form I class i-i: few verbs",
+   "family": "paradigm_specific",
+   "kind": "lexical_tendency",
+   "description": "`\u0641\u064e\u0639\u0650\u0644\u064e / \u064a\u064e\u0641\u0652\u0639\u0650\u0644`: the source says this class contains relatively few verbs.",
+   "preconditions": [],
+   "affected_positions": [],
+   "underlying_form": null,
+   "resulting_form": null,
+   "required_environment": [],
+   "affected_pattern_ids": [
+    "I-5"
+   ],
+   "affected_stem_categories": [],
+   "related_root_classes": [],
+   "operations": [],
+   "exceptions": [],
+   "ordering": {
+    "basis": "not_stated",
+    "depends_on": [],
+    "note": null
+   },
+   "examples": [],
+   "scope": [
+    "M6"
+   ],
+   "scope_note": "A statement about how many verbs take this class; lexical, not a stem operation.",
+   "source_ref": {
+    "url": "https://www.learnarabiconline.com/verbal-paradigms/",
+    "section_heading": "Paradigm Specific Rules",
+    "table_locator": "Form I classes",
+    "extraction_reference": "MIZAN_M5_Verbal_Pattern_Inventory_Reference.md section 8"
+   },
+   "status": {
+    "source": "verified_against_LAO",
+    "owner_scope": "not_assessed",
+    "teacher": "pending",
+    "transcription": "certain",
+    "engine": "not_implemented"
+   },
+   "unresolved": []
+  },
+  {
+   "rule_id": "MR-IV-01",
+   "arabic_name": "\u0625\u0641\u0639\u0627\u0644",
+   "english_name": "Form IV: hollow verbal noun",
+   "family": "hollow",
+   "kind": "alternation",
+   "description": "For hollow roots, the verbal noun may undergo weak-letter change, deletion, and compensatory \u062a\u0627\u0621 formation; the source gives examples such as \u0625\u0642\u0627\u0645\u0629 and notes an alternative without the \u062a\u0627\u0621.",
+   "preconditions": [
+    "root is hollow",
+    "verbal noun of Form IV"
+   ],
+   "affected_positions": [],
+   "underlying_form": null,
+   "resulting_form": null,
+   "required_environment": [],
+   "affected_pattern_ids": [
+    "F-IV"
+   ],
+   "affected_stem_categories": [],
+   "related_root_classes": [
+    "RCL-HOLLOW"
+   ],
+   "operations": [],
+   "exceptions": [],
+   "ordering": {
+    "basis": "not_stated",
+    "depends_on": [],
+    "note": null
+   },
+   "examples": [
+    {
+     "source_text": "\u0625\u0642\u0627\u0645\u0629",
+     "underlying": null,
+     "result": null,
+     "note": "Source gives 'examples such as' this form; written without diacritics in the extraction.",
+     "transcription": "certain"
+    }
+   ],
+   "scope": [
+    "derived_nouns_reference"
+   ],
+   "scope_note": "Concerns the verbal noun (derived-noun reference), not the verb stem.",
+   "source_ref": {
+    "url": "https://www.learnarabiconline.com/verbal-paradigms/",
+    "section_heading": "Paradigm Specific Rules",
+    "table_locator": "Form IV",
+    "extraction_reference": "MIZAN_M5_Verbal_Pattern_Inventory_Reference.md section 8"
+   },
+   "status": {
+    "source": "verified_against_LAO",
+    "owner_scope": "not_assessed",
+    "teacher": "pending",
+    "transcription": "certain",
+    "engine": "not_implemented"
+   },
+   "unresolved": [
+    "The extraction lists weak-letter change, deletion and compensatory taa formation without stating their order; no operation sequence is encoded.",
+    "The alternative without the taa is mentioned but its form is not given."
+   ]
+  },
+  {
+   "rule_id": "MR-IV-02",
+   "arabic_name": null,
+   "english_name": "Form IV: pattern hamza drops in most conjugated positions",
+   "family": "hamza",
+   "kind": "alternation",
+   "description": "The pattern hamza is reported to drop in most conjugated positions, with stated exceptions in the perfect and active second-person command.",
+   "preconditions": [],
+   "affected_positions": [],
+   "underlying_form": null,
+   "resulting_form": null,
+   "required_environment": [],
+   "affected_pattern_ids": [
+    "F-IV"
+   ],
+   "affected_stem_categories": [],
+   "related_root_classes": [],
+   "operations": [
+    {
+     "order": null,
+     "operation": "hamza_deletion",
+     "target": "pattern_hamza"
+    }
+   ],
+   "exceptions": [
+    {
+     "text": "Reported exceptions in the perfect.",
+     "source_text": null
+    },
+    {
+     "text": "Reported exception in the active second-person command.",
+     "source_text": null
+    }
+   ],
+   "ordering": {
+    "basis": "not_stated",
+    "depends_on": [],
+    "note": null
+   },
+   "examples": [],
+   "scope": [
+    "M5",
+    "M7"
+   ],
+   "scope_note": "The stem-level fact (hamza only in some stems) is M5; which person/number positions keep it is inflectional (M7).",
+   "source_ref": {
+    "url": "https://www.learnarabiconline.com/verbal-paradigms/",
+    "section_heading": "Paradigm Specific Rules",
+    "table_locator": "Form IV",
+    "extraction_reference": "MIZAN_M5_Verbal_Pattern_Inventory_Reference.md section 8"
+   },
+   "status": {
+    "source": "verified_against_LAO",
+    "owner_scope": "not_assessed",
+    "teacher": "pending",
+    "transcription": "certain",
+    "engine": "not_implemented"
+   },
+   "unresolved": [
+    "The extraction does not list the exception forms. This may bear on the open Table 5.1 conflict for Form IV imperfect stems (T02 Q2); not resolved here."
+   ]
+  },
+  {
+   "rule_id": "MR-IV-03",
+   "arabic_name": null,
+   "english_name": "Form IV is not a resembling pattern",
+   "family": "paradigm_specific",
+   "kind": "classification_note",
+   "description": "The source explicitly says this pattern is not classified as a resembling pattern despite a resemblance, because its verbal noun does not match the relevant quadriliteral verbal noun condition.",
+   "preconditions": [],
+   "affected_positions": [],
+   "underlying_form": null,
+   "resulting_form": null,
+   "required_environment": [],
+   "affected_pattern_ids": [
+    "F-IV"
+   ],
+   "affected_stem_categories": [],
+   "related_root_classes": [],
+   "operations": [],
+   "exceptions": [],
+   "ordering": {
+    "basis": "not_stated",
+    "depends_on": [],
+    "note": null
+   },
+   "examples": [],
+   "scope": [
+    "M5"
+   ],
+   "scope_note": "Classification of the pattern inventory: Form IV stays in the general additional group.",
+   "source_ref": {
+    "url": "https://www.learnarabiconline.com/verbal-paradigms/",
+    "section_heading": "Paradigm Specific Rules",
+    "table_locator": "Form IV",
+    "extraction_reference": "MIZAN_M5_Verbal_Pattern_Inventory_Reference.md section 8"
+   },
+   "status": {
+    "source": "verified_against_LAO",
+    "owner_scope": "not_assessed",
+    "teacher": "pending",
+    "transcription": "certain",
+    "engine": "not_implemented"
+   },
+   "unresolved": []
+  },
+  {
+   "rule_id": "MR-II-01",
+   "arabic_name": null,
+   "english_name": "Form II: taf'ila verbal noun with hamzated or deficient verbs",
+   "family": "paradigm_specific",
+   "kind": "lexical_tendency",
+   "description": "The verbal noun pattern \u062a\u064e\u0641\u0652\u0639\u0650\u0644\u064e\u0629 is reported as especially used with hamzated or deficient verbs, with occasional sound-root examples.",
+   "preconditions": [],
+   "affected_positions": [],
+   "underlying_form": null,
+   "resulting_form": null,
+   "required_environment": [],
+   "affected_pattern_ids": [
+    "F-II"
+   ],
+   "affected_stem_categories": [],
+   "related_root_classes": [
+    "RCL-HAMZATED",
+    "RCL-DEFICIENT"
+   ],
+   "operations": [],
+   "exceptions": [],
+   "ordering": {
+    "basis": "not_stated",
+    "depends_on": [],
+    "note": null
+   },
+   "examples": [],
+   "scope": [
+    "derived_nouns_reference"
+   ],
+   "scope_note": "Verbal-noun pattern tendency; derived-noun reference only.",
+   "source_ref": {
+    "url": "https://www.learnarabiconline.com/verbal-paradigms/",
+    "section_heading": "Paradigm Specific Rules",
+    "table_locator": "Form II",
+    "extraction_reference": "MIZAN_M5_Verbal_Pattern_Inventory_Reference.md section 8"
+   },
+   "status": {
+    "source": "verified_against_LAO",
+    "owner_scope": "not_assessed",
+    "teacher": "pending",
+    "transcription": "certain",
+    "engine": "not_implemented"
+   },
+   "unresolved": []
+  },
+  {
+   "rule_id": "MR-II-02",
+   "arabic_name": null,
+   "english_name": "Form II: hollow ya'i verbal noun",
+   "family": "hollow",
+   "kind": "alternation",
+   "description": "For hollow ya'i roots with \u062a\u0641\u0639\u064a\u0644 verbal nouns, the source describes transfer of the weak radical's vowel to the preceding consonant, deletion of the weak radical, and resulting surface form (example cited: \u062a\u0645\u064a\u064a\u0632 \u2192 \u062a\u0645\u064a\u0632).",
+   "preconditions": [
+    "hollow root with ya as C2",
+    "verbal noun on the taf'il pattern"
+   ],
+   "affected_positions": [
+    "C2"
+   ],
+   "underlying_form": {
+    "source_form": "\u062a\u0645\u064a\u064a\u0632",
+    "normalized_form": "\u062a\u0645\u064a\u064a\u0632",
+    "normalization_diff": {
+     "policy_id": "MZN-NORM-1",
+     "steps": [],
+     "char_ops": [],
+     "unresolved": []
+    },
+    "qualifier": null
+   },
+   "resulting_form": {
+    "source_form": "\u062a\u0645\u064a\u0632",
+    "normalized_form": "\u062a\u0645\u064a\u0632",
+    "normalization_diff": {
+     "policy_id": "MZN-NORM-1",
+     "steps": [],
+     "char_ops": [],
+     "unresolved": []
+    },
+    "qualifier": null
+   },
+   "required_environment": [],
+   "affected_pattern_ids": [
+    "F-II"
+   ],
+   "affected_stem_categories": [],
+   "related_root_classes": [
+    "RCL-HOLLOW"
+   ],
+   "operations": [
+    {
+     "order": 1,
+     "operation": "vowel_transfer",
+     "target": "C1"
+    },
+    {
+     "order": 2,
+     "operation": "weak_radical_deletion",
+     "target": "C2"
+    }
+   ],
+   "exceptions": [],
+   "ordering": {
+    "basis": "stated_in_source_text",
+    "depends_on": [],
+    "note": "The source describes the vowel transfer, then the deletion, then the resulting surface form."
+   },
+   "examples": [
+    {
+     "source_text": "\u062a\u0645\u064a\u064a\u0632 \u2192 \u062a\u0645\u064a\u0632",
+     "underlying": {
+      "source_form": "\u062a\u0645\u064a\u064a\u0632",
+      "normalized_form": "\u062a\u0645\u064a\u064a\u0632",
+      "normalization_diff": {
+       "policy_id": "MZN-NORM-1",
+       "steps": [],
+       "char_ops": [],
+       "unresolved": []
+      },
+      "qualifier": null
+     },
+     "result": {
+      "source_form": "\u062a\u0645\u064a\u0632",
+      "normalized_form": "\u062a\u0645\u064a\u0632",
+      "normalization_diff": {
+       "policy_id": "MZN-NORM-1",
+       "steps": [],
+       "char_ops": [],
+       "unresolved": []
+      },
+      "qualifier": null
+     },
+     "note": null,
+     "transcription": "certain"
+    }
+   ],
+   "scope": [
+    "derived_nouns_reference"
+   ],
+   "scope_note": "Verbal-noun derivation; derived-noun reference only.",
+   "source_ref": {
+    "url": "https://www.learnarabiconline.com/verbal-paradigms/",
+    "section_heading": "Paradigm Specific Rules",
+    "table_locator": "Form II",
+    "extraction_reference": "MIZAN_M5_Verbal_Pattern_Inventory_Reference.md section 8"
+   },
+   "status": {
+    "source": "verified_against_LAO",
+    "owner_scope": "not_assessed",
+    "teacher": "pending",
+    "transcription": "certain",
+    "engine": "not_implemented"
+   },
+   "unresolved": []
+  },
+  {
+   "rule_id": "MR-III-01",
+   "arabic_name": null,
+   "english_name": "Form III: multiple verbal nouns",
+   "family": "paradigm_specific",
+   "kind": "lexical_tendency",
+   "description": "The source says some verbs use multiple verbal nouns (e.g. \u062c\u062f\u0627\u0644 and \u0645\u062c\u0627\u062f\u0644\u0629), with a distinction described between event occurrence and abstraction.",
+   "preconditions": [],
+   "affected_positions": [],
+   "underlying_form": null,
+   "resulting_form": null,
+   "required_environment": [],
+   "affected_pattern_ids": [
+    "F-III"
+   ],
+   "affected_stem_categories": [],
+   "related_root_classes": [],
+   "operations": [],
+   "exceptions": [],
+   "ordering": {
+    "basis": "not_stated",
+    "depends_on": [],
+    "note": null
+   },
+   "examples": [
+    {
+     "source_text": "\u062c\u062f\u0627\u0644",
+     "underlying": null,
+     "result": null,
+     "note": null,
+     "transcription": "certain"
+    },
+    {
+     "source_text": "\u0645\u062c\u0627\u062f\u0644\u0629",
+     "underlying": null,
+     "result": null,
+     "note": null,
+     "transcription": "certain"
+    }
+   ],
+   "scope": [
+    "derived_nouns_reference"
+   ],
+   "scope_note": "Verbal-noun inventory note; lexical choice between nouns.",
+   "source_ref": {
+    "url": "https://www.learnarabiconline.com/verbal-paradigms/",
+    "section_heading": "Paradigm Specific Rules",
+    "table_locator": "Form III",
+    "extraction_reference": "MIZAN_M5_Verbal_Pattern_Inventory_Reference.md section 8"
+   },
+   "status": {
+    "source": "verified_against_LAO",
+    "owner_scope": "not_assessed",
+    "teacher": "pending",
+    "transcription": "certain",
+    "engine": "not_implemented"
+   },
+   "unresolved": []
+  },
+  {
+   "rule_id": "MR-III-02",
+   "arabic_name": null,
+   "english_name": "Form III: alif becomes waw in the passive",
+   "family": "paradigm_specific",
+   "kind": "alternation",
+   "description": "In the passive imperfect, the alif is reported to become w\u0101w; the source example is \u0642\u064f\u0648\u062a\u0650\u0644\u064e (verify exact vocalization/context in source).",
+   "preconditions": [],
+   "affected_positions": [],
+   "underlying_form": null,
+   "resulting_form": null,
+   "required_environment": [],
+   "affected_pattern_ids": [
+    "F-III"
+   ],
+   "affected_stem_categories": [
+    "imperfective_passive"
+   ],
+   "related_root_classes": [],
+   "operations": [
+    {
+     "order": null,
+     "operation": "alif_to_waw",
+     "target": "pattern_vowel"
+    }
+   ],
+   "exceptions": [],
+   "ordering": {
+    "basis": "not_stated",
+    "depends_on": [],
+    "note": null
+   },
+   "examples": [
+    {
+     "source_text": "\u0642\u064f\u0648\u062a\u0650\u0644\u064e",
+     "underlying": null,
+     "result": null,
+     "note": "Source example; the extraction asks that exact vocalization and context be verified.",
+     "transcription": "uncertain"
+    }
+   ],
+   "scope": [
+    "M5"
+   ],
+   "scope_note": "Passive stem shape (stem level). Whether it is encoded in the engine is a later task.",
+   "source_ref": {
+    "url": "https://www.learnarabiconline.com/verbal-paradigms/",
+    "section_heading": "Paradigm Specific Rules",
+    "table_locator": "Form III",
+    "extraction_reference": "MIZAN_M5_Verbal_Pattern_Inventory_Reference.md section 8"
+   },
+   "status": {
+    "source": "verified_against_LAO",
+    "owner_scope": "not_assessed",
+    "teacher": "pending",
+    "transcription": "uncertain",
+    "engine": "not_implemented"
+   },
+   "unresolved": [
+    "The prose says 'passive imperfect' but the cited example has a perfect-passive shape; unresolved.",
+    "Exact vocalization of the example must be verified against the page."
+   ]
+  },
+  {
+   "rule_id": "MR-V-01",
+   "arabic_name": null,
+   "english_name": "Form V: ta deletion where two ta meet",
+   "family": "paradigm_specific",
+   "kind": "alternation",
+   "description": "In imperfect forms where the imperfect prefix \u062a and the pattern-initial \u062a meet, one of the two may be deleted.",
+   "preconditions": [
+    "imperfect prefix ta meets the pattern-initial ta"
+   ],
+   "affected_positions": [],
+   "underlying_form": null,
+   "resulting_form": null,
+   "required_environment": [],
+   "affected_pattern_ids": [
+    "F-V"
+   ],
+   "affected_stem_categories": [
+    "imperfective_active"
+   ],
+   "related_root_classes": [],
+   "operations": [
+    {
+     "order": null,
+     "operation": "ta_deletion",
+     "target": "pattern_consonant"
+    }
+   ],
+   "exceptions": [],
+   "ordering": {
+    "basis": "not_stated",
+    "depends_on": [],
+    "note": null
+   },
+   "examples": [],
+   "scope": [
+    "M7"
+   ],
+   "scope_note": "Depends on a person prefix (inflection), so it belongs to M7.",
+   "source_ref": {
+    "url": "https://www.learnarabiconline.com/verbal-paradigms/",
+    "section_heading": "Paradigm Specific Rules",
+    "table_locator": "Form V",
+    "extraction_reference": "MIZAN_M5_Verbal_Pattern_Inventory_Reference.md section 8"
+   },
+   "status": {
+    "source": "verified_against_LAO",
+    "owner_scope": "not_assessed",
+    "teacher": "pending",
+    "transcription": "certain",
+    "engine": "not_implemented"
+   },
+   "unresolved": [
+    "The source says 'one of the two may be deleted'; which one is not stated."
+   ]
+  },
+  {
+   "rule_id": "MR-V-02",
+   "arabic_name": null,
+   "english_name": "Form V: rare merger with a wasla hamza",
+   "family": "paradigm_specific",
+   "kind": "alternation",
+   "description": "The source also describes a rare merging option with a wasla hamza (example: \u062a\u062a\u062c\u0644\u0649 \u2192 \u0627\u062a\u062c\u0644\u0649).",
+   "preconditions": [],
+   "affected_positions": [],
+   "underlying_form": null,
+   "resulting_form": null,
+   "required_environment": [],
+   "affected_pattern_ids": [
+    "F-V"
+   ],
+   "affected_stem_categories": [],
+   "related_root_classes": [],
+   "operations": [
+    {
+     "order": null,
+     "operation": "merger",
+     "target": "pattern_consonant"
+    }
+   ],
+   "exceptions": [],
+   "ordering": {
+    "basis": "not_stated",
+    "depends_on": [],
+    "note": null
+   },
+   "examples": [
+    {
+     "source_text": "\u062a\u062a\u062c\u0644\u0649 \u2192 \u0627\u062a\u062c\u0644\u0649",
+     "underlying": {
+      "source_form": "\u062a\u062a\u062c\u0644\u0649",
+      "normalized_form": "\u062a\u062a\u062c\u0644\u0649",
+      "normalization_diff": {
+       "policy_id": "MZN-NORM-1",
+       "steps": [],
+       "char_ops": [],
+       "unresolved": []
+      },
+      "qualifier": null
+     },
+     "result": {
+      "source_form": "\u0627\u062a\u062c\u0644\u0649",
+      "normalized_form": "\u0627\u062a\u062c\u0644\u0649",
+      "normalization_diff": {
+       "policy_id": "MZN-NORM-1",
+       "steps": [],
+       "char_ops": [],
+       "unresolved": []
+      },
+      "qualifier": null
+     },
+     "note": null,
+     "transcription": "certain"
+    }
+   ],
+   "scope": [
+    "M5"
+   ],
+   "scope_note": "Stem-level alternation, described as rare.",
+   "source_ref": {
+    "url": "https://www.learnarabiconline.com/verbal-paradigms/",
+    "section_heading": "Paradigm Specific Rules",
+    "table_locator": "Form V",
+    "extraction_reference": "MIZAN_M5_Verbal_Pattern_Inventory_Reference.md section 8"
+   },
+   "status": {
+    "source": "verified_against_LAO",
+    "owner_scope": "not_assessed",
+    "teacher": "pending",
+    "transcription": "certain",
+    "engine": "not_implemented"
+   },
+   "unresolved": [
+    "The conditions under which this option applies are not stated."
+   ]
+  },
+  {
+   "rule_id": "MR-V-03",
+   "arabic_name": null,
+   "english_name": "Form V: pattern ta assimilates to listed initial radicals",
+   "family": "paradigm_specific",
+   "kind": "alternation",
+   "description": "When the first radical belongs to the source-listed set \u062a\u060c \u062b\u060c \u062c\u060c \u062f\u060c \u0630\u060c \u0632\u060c \u0633\u060c \u0634\u060c \u0635\u060c \u0636\u060c \u0637\u060c \u0638, the pattern \u062a may assimilate to it, with a joining hamza reported in the resulting form (example: \u062a\u0637\u0647\u0631 \u2192 \u0627\u0637\u0651\u0647\u0651\u0631). Verify exact example orthography.",
+   "preconditions": [],
+   "affected_positions": [
+    "C1"
+   ],
+   "underlying_form": null,
+   "resulting_form": null,
+   "required_environment": [
+    "C1 is one of the twelve letters listed by the source (ta, tha, jim, dal, dhal, zay, sin, shin, sad, dad, ta (emphatic), zha)"
+   ],
+   "affected_pattern_ids": [
+    "F-V"
+   ],
+   "affected_stem_categories": [],
+   "related_root_classes": [],
+   "operations": [
+    {
+     "order": null,
+     "operation": "assimilation",
+     "target": "pattern_consonant"
+    },
+    {
+     "order": null,
+     "operation": "joining_hamza",
+     "target": "stem_prefix"
+    }
+   ],
+   "exceptions": [],
+   "ordering": {
+    "basis": "not_stated",
+    "depends_on": [],
+    "note": null
+   },
+   "examples": [
+    {
+     "source_text": "\u062a\u0637\u0647\u0631 \u2192 \u0627\u0637\u0651\u0647\u0651\u0631",
+     "underlying": {
+      "source_form": "\u062a\u0637\u0647\u0631",
+      "normalized_form": "\u062a\u0637\u0647\u0631",
+      "normalization_diff": {
+       "policy_id": "MZN-NORM-1",
+       "steps": [],
+       "char_ops": [],
+       "unresolved": []
+      },
+      "qualifier": null
+     },
+     "result": {
+      "source_form": "\u0627\u0637\u0651\u0647\u0651\u0631",
+      "normalized_form": "\u0627\u0637\u0651\u0647\u0651\u0631",
+      "normalization_diff": {
+       "policy_id": "MZN-NORM-1",
+       "steps": [],
+       "char_ops": [],
+       "unresolved": []
+      },
+      "qualifier": null
+     },
+     "note": "Extraction asks that the exact example orthography be verified.",
+     "transcription": "uncertain"
+    }
+   ],
+   "scope": [
+    "M5"
+   ],
+   "scope_note": "Stem-level assimilation.",
+   "source_ref": {
+    "url": "https://www.learnarabiconline.com/verbal-paradigms/",
+    "section_heading": "Paradigm Specific Rules",
+    "table_locator": "Form V",
+    "extraction_reference": "MIZAN_M5_Verbal_Pattern_Inventory_Reference.md section 8"
+   },
+   "status": {
+    "source": "verified_against_LAO",
+    "owner_scope": "not_assessed",
+    "teacher": "pending",
+    "transcription": "uncertain",
+    "engine": "not_implemented"
+   },
+   "unresolved": [
+    "Exact example orthography must be verified.",
+    "Order of assimilation and joining hamza is not stated."
+   ]
+  },
+  {
+   "rule_id": "MR-VI-01",
+   "arabic_name": null,
+   "english_name": "Form VI: alif becomes waw in the passive",
+   "family": "paradigm_specific",
+   "kind": "alternation",
+   "description": "In the passive imperfect, the alif is reported to become w\u0101w (source example appears as \u062a\u0642\u0648\u0628\u0644; verify the exact example).",
+   "preconditions": [],
+   "affected_positions": [],
+   "underlying_form": null,
+   "resulting_form": null,
+   "required_environment": [],
+   "affected_pattern_ids": [
+    "F-VI"
+   ],
+   "affected_stem_categories": [
+    "imperfective_passive"
+   ],
+   "related_root_classes": [],
+   "operations": [
+    {
+     "order": null,
+     "operation": "alif_to_waw",
+     "target": "pattern_vowel"
+    }
+   ],
+   "exceptions": [],
+   "ordering": {
+    "basis": "not_stated",
+    "depends_on": [],
+    "note": null
+   },
+   "examples": [
+    {
+     "source_text": "\u062a\u0642\u0648\u0628\u0644",
+     "underlying": null,
+     "result": null,
+     "note": "Extraction says the example 'appears as' this and asks for verification.",
+     "transcription": "uncertain"
+    }
+   ],
+   "scope": [
+    "M5"
+   ],
+   "scope_note": "Passive stem shape (stem level).",
+   "source_ref": {
+    "url": "https://www.learnarabiconline.com/verbal-paradigms/",
+    "section_heading": "Paradigm Specific Rules",
+    "table_locator": "Form VI",
+    "extraction_reference": "MIZAN_M5_Verbal_Pattern_Inventory_Reference.md section 8"
+   },
+   "status": {
+    "source": "verified_against_LAO",
+    "owner_scope": "not_assessed",
+    "teacher": "pending",
+    "transcription": "uncertain",
+    "engine": "not_implemented"
+   },
+   "unresolved": [
+    "The exact example is uncertain in the extraction."
+   ]
+  },
+  {
+   "rule_id": "MR-VI-02",
+   "arabic_name": null,
+   "english_name": "Form VI: pattern ta assimilates to listed initial radicals",
+   "family": "paradigm_specific",
+   "kind": "alternation",
+   "description": "Similar assimilation of pattern-initial \u062a is described for the same listed initial-radical set as Form V (example: \u062a\u062b\u0627\u0642\u0644 \u2192 \u0627\u062b\u0651\u0627\u0642\u0644).",
+   "preconditions": [],
+   "affected_positions": [
+    "C1"
+   ],
+   "underlying_form": null,
+   "resulting_form": null,
+   "required_environment": [
+    "C1 is one of the letters listed for Form V"
+   ],
+   "affected_pattern_ids": [
+    "F-VI"
+   ],
+   "affected_stem_categories": [],
+   "related_root_classes": [],
+   "operations": [
+    {
+     "order": null,
+     "operation": "assimilation",
+     "target": "pattern_consonant"
+    }
+   ],
+   "exceptions": [],
+   "ordering": {
+    "basis": "not_stated",
+    "depends_on": [
+     "MR-V-03"
+    ],
+    "note": "The source says 'similar assimilation' to Form V; the dependency records that reference, not an application order."
+   },
+   "examples": [
+    {
+     "source_text": "\u062a\u062b\u0627\u0642\u0644 \u2192 \u0627\u062b\u0651\u0627\u0642\u0644",
+     "underlying": {
+      "source_form": "\u062a\u062b\u0627\u0642\u0644",
+      "normalized_form": "\u062a\u062b\u0627\u0642\u0644",
+      "normalization_diff": {
+       "policy_id": "MZN-NORM-1",
+       "steps": [],
+       "char_ops": [],
+       "unresolved": []
+      },
+      "qualifier": null
+     },
+     "result": {
+      "source_form": "\u0627\u062b\u0651\u0627\u0642\u0644",
+      "normalized_form": "\u0627\u062b\u0651\u0627\u0642\u0644",
+      "normalization_diff": {
+       "policy_id": "MZN-NORM-1",
+       "steps": [],
+       "char_ops": [],
+       "unresolved": []
+      },
+      "qualifier": null
+     },
+     "note": null,
+     "transcription": "uncertain"
+    }
+   ],
+   "scope": [
+    "M5"
+   ],
+   "scope_note": "Stem-level assimilation.",
+   "source_ref": {
+    "url": "https://www.learnarabiconline.com/verbal-paradigms/",
+    "section_heading": "Paradigm Specific Rules",
+    "table_locator": "Form VI",
+    "extraction_reference": "MIZAN_M5_Verbal_Pattern_Inventory_Reference.md section 8"
+   },
+   "status": {
+    "source": "verified_against_LAO",
+    "owner_scope": "not_assessed",
+    "teacher": "pending",
+    "transcription": "uncertain",
+    "engine": "not_implemented"
+   },
+   "unresolved": [
+    "Exact example orthography must be verified."
+   ]
+  },
+  {
+   "rule_id": "MR-VII-01",
+   "arabic_name": null,
+   "english_name": "Form VII: initial radicals that do not enter the paradigm",
+   "family": "paradigm_specific",
+   "kind": "restriction",
+   "description": "The source says that if the first radical is one of \u064a\u0631\u0645\u0644\u0648\u0646, the verb may not enter this paradigm; the relevant meaning/connotation is instead expressed through \u0627\u0641\u062a\u0639\u0627\u0644. Treat this as a source claim requiring careful scope and lexical verification, not an unconditional universal ban.",
+   "preconditions": [],
+   "affected_positions": [
+    "C1"
+   ],
+   "underlying_form": null,
+   "resulting_form": null,
+   "required_environment": [
+    "C1 is one of the letters ya, ra, mim, lam, waw, nun (as listed by the source)"
+   ],
+   "affected_pattern_ids": [
+    "F-VII"
+   ],
+   "affected_stem_categories": [],
+   "related_root_classes": [],
+   "operations": [],
+   "exceptions": [],
+   "ordering": {
+    "basis": "not_stated",
+    "depends_on": [],
+    "note": null
+   },
+   "examples": [],
+   "scope": [
+    "M5",
+    "M6"
+   ],
+   "scope_note": "Root compatibility (M5) with lexical verification of actual verbs (M6).",
+   "source_ref": {
+    "url": "https://www.learnarabiconline.com/verbal-paradigms/",
+    "section_heading": "Paradigm Specific Rules",
+    "table_locator": "Form VII",
+    "extraction_reference": "MIZAN_M5_Verbal_Pattern_Inventory_Reference.md section 8"
+   },
+   "status": {
+    "source": "verified_against_LAO",
+    "owner_scope": "not_assessed",
+    "teacher": "pending",
+    "transcription": "certain",
+    "engine": "not_implemented"
+   },
+   "unresolved": [
+    "The reference warns this is a source claim needing scope and lexical verification, not an unconditional ban.",
+    "No exceptions are listed in the extraction."
+   ]
+  },
+  {
+   "rule_id": "MR-VIII-01",
+   "arabic_name": null,
+   "english_name": "Form VIII: assimilated verbs, weak C1 becomes ta",
+   "family": "assimilated",
+   "kind": "alternation",
+   "description": "With an assimilated initial weak radical, the weak letter may change into \u062a and assimilate with the pattern \u062a (example: \u0648\u062d\u062f \u2192 \u0627\u062a\u062d\u062f).",
+   "preconditions": [
+    "root is assimilated (weak C1)"
+   ],
+   "affected_positions": [
+    "C1"
+   ],
+   "underlying_form": null,
+   "resulting_form": null,
+   "required_environment": [],
+   "affected_pattern_ids": [
+    "F-VIII"
+   ],
+   "affected_stem_categories": [],
+   "related_root_classes": [
+    "RCL-ASSIMILATED"
+   ],
+   "operations": [
+    {
+     "order": 1,
+     "operation": "weak_to_ta",
+     "target": "C1"
+    },
+    {
+     "order": 2,
+     "operation": "assimilation",
+     "target": "pattern_consonant"
+    }
+   ],
+   "exceptions": [
+    {
+     "text": "Counterexample cited under the restriction in MR-VIII-02.",
+     "source_text": null
+    }
+   ],
+   "ordering": {
+    "basis": "stated_in_source_text",
+    "depends_on": [],
+    "note": "The source states the change into ta, then the assimilation with the pattern ta."
+   },
+   "examples": [
+    {
+     "source_text": "\u0648\u062d\u062f \u2192 \u0627\u062a\u062d\u062f",
+     "underlying": {
+      "source_form": "\u0648\u062d\u062f",
+      "normalized_form": "\u0648\u062d\u062f",
+      "normalization_diff": {
+       "policy_id": "MZN-NORM-1",
+       "steps": [],
+       "char_ops": [],
+       "unresolved": []
+      },
+      "qualifier": null
+     },
+     "result": {
+      "source_form": "\u0627\u062a\u062d\u062f",
+      "normalized_form": "\u0627\u062a\u062d\u062f",
+      "normalization_diff": {
+       "policy_id": "MZN-NORM-1",
+       "steps": [],
+       "char_ops": [],
+       "unresolved": []
+      },
+      "qualifier": null
+     },
+     "note": null,
+     "transcription": "certain"
+    }
+   ],
+   "scope": [
+    "M5"
+   ],
+   "scope_note": "Stem-level alternation.",
+   "source_ref": {
+    "url": "https://www.learnarabiconline.com/verbal-paradigms/",
+    "section_heading": "Paradigm Specific Rules",
+    "table_locator": "Form VIII",
+    "extraction_reference": "MIZAN_M5_Verbal_Pattern_Inventory_Reference.md section 8"
+   },
+   "status": {
+    "source": "verified_against_LAO",
+    "owner_scope": "not_assessed",
+    "teacher": "pending",
+    "transcription": "certain",
+    "engine": "not_implemented"
+   },
+   "unresolved": []
+  },
+  {
+   "rule_id": "MR-VIII-02",
+   "arabic_name": null,
+   "english_name": "Form VIII: restriction for weak letters derived from hamza",
+   "family": "assimilated",
+   "kind": "restriction",
+   "description": "The source gives a restriction for weak letters that are historically derived from hamza, and notes counterexamples such as \u0627\u062a\u062e\u0630.",
+   "preconditions": [],
+   "affected_positions": [],
+   "underlying_form": null,
+   "resulting_form": null,
+   "required_environment": [],
+   "affected_pattern_ids": [
+    "F-VIII"
+   ],
+   "affected_stem_categories": [],
+   "related_root_classes": [
+    "RCL-ASSIMILATED"
+   ],
+   "operations": [],
+   "exceptions": [
+    {
+     "text": "Counterexample noted by the source.",
+     "source_text": "\u0627\u062a\u062e\u0630"
+    }
+   ],
+   "ordering": {
+    "basis": "not_stated",
+    "depends_on": [],
+    "note": null
+   },
+   "examples": [],
+   "scope": [
+    "M5",
+    "M6"
+   ],
+   "scope_note": "Root-compatibility restriction with lexical counterexamples.",
+   "source_ref": {
+    "url": "https://www.learnarabiconline.com/verbal-paradigms/",
+    "section_heading": "Paradigm Specific Rules",
+    "table_locator": "Form VIII",
+    "extraction_reference": "MIZAN_M5_Verbal_Pattern_Inventory_Reference.md section 8"
+   },
+   "status": {
+    "source": "verified_against_LAO",
+    "owner_scope": "not_assessed",
+    "teacher": "pending",
+    "transcription": "uncertain",
+    "engine": "not_implemented"
+   },
+   "unresolved": [
+    "The extraction names a restriction but does not state its content; it is not reconstructed here."
+   ]
+  },
+  {
+   "rule_id": "MR-VIII-03",
+   "arabic_name": null,
+   "english_name": "Form VIII: pattern ta before initial dal, dhal, zay",
+   "family": "paradigm_specific",
+   "kind": "alternation",
+   "description": "Pattern \u062a may assimilate/change before initial \u062f\u060c \u0630\u060c \u0632; examples include \u0627\u062f\u0651\u062e\u0644/\u0627\u062f\u0643\u0631-type developments. Verify each form carefully.",
+   "preconditions": [],
+   "affected_positions": [
+    "C1"
+   ],
+   "underlying_form": null,
+   "resulting_form": null,
+   "required_environment": [
+    "C1 is dal, dhal or zay"
+   ],
+   "affected_pattern_ids": [
+    "F-VIII"
+   ],
+   "affected_stem_categories": [],
+   "related_root_classes": [],
+   "operations": [
+    {
+     "order": null,
+     "operation": "assimilation",
+     "target": "pattern_consonant"
+    }
+   ],
+   "exceptions": [],
+   "ordering": {
+    "basis": "not_stated",
+    "depends_on": [],
+    "note": null
+   },
+   "examples": [
+    {
+     "source_text": "\u0627\u062f\u0651\u062e\u0644/\u0627\u062f\u0643\u0631",
+     "underlying": null,
+     "result": null,
+     "note": "Quoted as written in the extraction ('\u0627\u062f\u0651\u062e\u0644/\u0627\u062f\u0643\u0631-type developments'); the extraction asks that each form be verified.",
+     "transcription": "uncertain"
+    }
+   ],
+   "scope": [
+    "M5"
+   ],
+   "scope_note": "Stem-level alternation.",
+   "source_ref": {
+    "url": "https://www.learnarabiconline.com/verbal-paradigms/",
+    "section_heading": "Paradigm Specific Rules",
+    "table_locator": "Form VIII",
+    "extraction_reference": "MIZAN_M5_Verbal_Pattern_Inventory_Reference.md section 8"
+   },
+   "status": {
+    "source": "verified_against_LAO",
+    "owner_scope": "not_assessed",
+    "teacher": "pending",
+    "transcription": "uncertain",
+    "engine": "not_implemented"
+   },
+   "unresolved": [
+    "The cited examples are quoted verbatim and are not confirmed as correct forms of the stated environment."
+   ]
+  },
+  {
+   "rule_id": "MR-VIII-04",
+   "arabic_name": null,
+   "english_name": "Form VIII: pattern ta becomes emphatic ta after emphatic C1",
+   "family": "paradigm_specific",
+   "kind": "alternation",
+   "description": "Before emphatic/\u0637\u0628\u0627\u0642 letters \u0635\u060c \u0636\u060c \u0637\u060c \u0638, pattern \u062a changes to \u0637 (examples: \u0627\u0635\u0637\u0627\u062f\u060c \u0627\u0636\u0637\u062c\u0639).",
+   "preconditions": [],
+   "affected_positions": [
+    "C1"
+   ],
+   "underlying_form": null,
+   "resulting_form": null,
+   "required_environment": [
+    "C1 is sad, dad, ta (emphatic) or zha"
+   ],
+   "affected_pattern_ids": [
+    "F-VIII"
+   ],
+   "affected_stem_categories": [],
+   "related_root_classes": [],
+   "operations": [
+    {
+     "order": null,
+     "operation": "ta_to_emphatic_ta",
+     "target": "pattern_consonant"
+    }
+   ],
+   "exceptions": [],
+   "ordering": {
+    "basis": "not_stated",
+    "depends_on": [],
+    "note": null
+   },
+   "examples": [
+    {
+     "source_text": "\u0627\u0635\u0637\u0627\u062f",
+     "underlying": null,
+     "result": null,
+     "note": null,
+     "transcription": "certain"
+    },
+    {
+     "source_text": "\u0627\u0636\u0637\u062c\u0639",
+     "underlying": null,
+     "result": null,
+     "note": null,
+     "transcription": "certain"
+    }
+   ],
+   "scope": [
+    "M5"
+   ],
+   "scope_note": "Stem-level alternation.",
+   "source_ref": {
+    "url": "https://www.learnarabiconline.com/verbal-paradigms/",
+    "section_heading": "Paradigm Specific Rules",
+    "table_locator": "Form VIII",
+    "extraction_reference": "MIZAN_M5_Verbal_Pattern_Inventory_Reference.md section 8"
+   },
+   "status": {
+    "source": "verified_against_LAO",
+    "owner_scope": "not_assessed",
+    "teacher": "pending",
+    "transcription": "certain",
+    "engine": "not_implemented"
+   },
+   "unresolved": []
+  },
+  {
+   "rule_id": "MR-VIII-05",
+   "arabic_name": null,
+   "english_name": "Form VIII: assimilation or merger by second-radical environment",
+   "family": "paradigm_specific",
+   "kind": "alternation",
+   "description": "If the second radical is among specified coronal/emphatic consonants, additional assimilation or merger is described; examples include \u0647\u062f\u0649-derived and \u0627\u062e\u062a\u0635\u0645-related forms. Treat each environment as a separate rule, not one broad rewrite.",
+   "preconditions": [],
+   "affected_positions": [
+    "C2"
+   ],
+   "underlying_form": null,
+   "resulting_form": null,
+   "required_environment": [],
+   "affected_pattern_ids": [
+    "F-VIII"
+   ],
+   "affected_stem_categories": [],
+   "related_root_classes": [],
+   "operations": [],
+   "exceptions": [],
+   "ordering": {
+    "basis": "not_stated",
+    "depends_on": [],
+    "note": null
+   },
+   "examples": [
+    {
+     "source_text": "\u0627\u062e\u062a\u0635\u0645",
+     "underlying": null,
+     "result": null,
+     "note": "Named by the extraction as an '\u0627\u062e\u062a\u0635\u0645-related' form.",
+     "transcription": "uncertain"
+    }
+   ],
+   "scope": [
+    "M5"
+   ],
+   "scope_note": "The source says to treat each environment as its own rule; none is separable from the extraction.",
+   "source_ref": {
+    "url": "https://www.learnarabiconline.com/verbal-paradigms/",
+    "section_heading": "Paradigm Specific Rules",
+    "table_locator": "Form VIII",
+    "extraction_reference": "MIZAN_M5_Verbal_Pattern_Inventory_Reference.md section 8"
+   },
+   "status": {
+    "source": "verified_against_LAO",
+    "owner_scope": "not_assessed",
+    "teacher": "pending",
+    "transcription": "uncertain",
+    "engine": "not_implemented"
+   },
+   "unresolved": [
+    "The set of second-radical consonants is described only as 'specified coronal/emphatic' and is not listed.",
+    "The '\u0647\u062f\u0649-derived' example is not given in full."
+   ]
+  },
+  {
+   "rule_id": "MR-VIII-06",
+   "arabic_name": null,
+   "english_name": "Form VIII: two ta merge when C2 is ta",
+   "family": "paradigm_specific",
+   "kind": "alternation",
+   "description": "If the second radical is \u062a, the two \u062a may merge (source example: \u0627\u0633\u062a\u062a\u0631 \u2192 \u0633\u062a\u0631/\u0633\u064e\u062a\u0651\u064e\u0631; verify exact derivation).",
+   "preconditions": [],
+   "affected_positions": [
+    "C2"
+   ],
+   "underlying_form": null,
+   "resulting_form": null,
+   "required_environment": [
+    "C2 is ta"
+   ],
+   "affected_pattern_ids": [
+    "F-VIII"
+   ],
+   "affected_stem_categories": [],
+   "related_root_classes": [],
+   "operations": [
+    {
+     "order": null,
+     "operation": "merger",
+     "target": "C2"
+    }
+   ],
+   "exceptions": [],
+   "ordering": {
+    "basis": "not_stated",
+    "depends_on": [],
+    "note": null
+   },
+   "examples": [
+    {
+     "source_text": "\u0627\u0633\u062a\u062a\u0631 \u2192 \u0633\u062a\u0631/\u0633\u064e\u062a\u0651\u064e\u0631",
+     "underlying": null,
+     "result": null,
+     "note": "Quoted as in the extraction, which asks that the exact derivation be verified.",
+     "transcription": "uncertain"
+    }
+   ],
+   "scope": [
+    "M5"
+   ],
+   "scope_note": "Stem-level alternation.",
+   "source_ref": {
+    "url": "https://www.learnarabiconline.com/verbal-paradigms/",
+    "section_heading": "Paradigm Specific Rules",
+    "table_locator": "Form VIII",
+    "extraction_reference": "MIZAN_M5_Verbal_Pattern_Inventory_Reference.md section 8"
+   },
+   "status": {
+    "source": "verified_against_LAO",
+    "owner_scope": "not_assessed",
+    "teacher": "pending",
+    "transcription": "uncertain",
+    "engine": "not_implemented"
+   },
+   "unresolved": [
+    "The example shows a form that looks like Form X; derivation must be verified."
+   ]
+  },
+  {
+   "rule_id": "MR-X-01",
+   "arabic_name": null,
+   "english_name": "Form X: hollow verbal noun, compensatory ta kept",
+   "family": "hollow",
+   "kind": "alternation",
+   "description": "For hollow roots, the verbal noun undergoes a development similar to Form IV, producing forms such as \u0627\u0633\u062a\u0642\u0627\u0645\u0629.",
+   "preconditions": [
+    "root is hollow",
+    "verbal noun of Form X"
+   ],
+   "affected_positions": [],
+   "underlying_form": null,
+   "resulting_form": null,
+   "required_environment": [],
+   "affected_pattern_ids": [
+    "F-X"
+   ],
+   "affected_stem_categories": [],
+   "related_root_classes": [
+    "RCL-HOLLOW"
+   ],
+   "operations": [],
+   "exceptions": [
+    {
+     "text": "The source says the compensatory \u062a\u0627\u0621 does not drop in this pattern.",
+     "source_text": null
+    }
+   ],
+   "ordering": {
+    "basis": "not_stated",
+    "depends_on": [
+     "MR-IV-01"
+    ],
+    "note": "The source says the development is 'similar to Form IV'."
+   },
+   "examples": [
+    {
+     "source_text": "\u0627\u0633\u062a\u0642\u0627\u0645\u0629",
+     "underlying": null,
+     "result": null,
+     "note": null,
+     "transcription": "certain"
+    }
+   ],
+   "scope": [
+    "derived_nouns_reference"
+   ],
+   "scope_note": "Verbal-noun derivation; derived-noun reference only.",
+   "source_ref": {
+    "url": "https://www.learnarabiconline.com/verbal-paradigms/",
+    "section_heading": "Paradigm Specific Rules",
+    "table_locator": "Form X",
+    "extraction_reference": "MIZAN_M5_Verbal_Pattern_Inventory_Reference.md section 8"
+   },
+   "status": {
+    "source": "verified_against_LAO",
+    "owner_scope": "not_assessed",
+    "teacher": "pending",
+    "transcription": "certain",
+    "engine": "not_implemented"
+   },
+   "unresolved": []
+  },
+  {
+   "rule_id": "MR-IX-01",
+   "arabic_name": null,
+   "english_name": "Forms IX and XI: colours and bodily defects",
+   "family": "paradigm_specific",
+   "kind": "lexical_tendency",
+   "description": "The source says these verbs are associated with colours or bodily defects. The source table gives distinct patterns for IX and XI. Keep them distinct.",
+   "preconditions": [],
+   "affected_positions": [],
+   "underlying_form": null,
+   "resulting_form": null,
+   "required_environment": [],
+   "affected_pattern_ids": [
+    "F-IX",
+    "F-XI"
+   ],
+   "affected_stem_categories": [],
+   "related_root_classes": [],
+   "operations": [],
+   "exceptions": [],
+   "ordering": {
+    "basis": "not_stated",
+    "depends_on": [],
+    "note": null
+   },
+   "examples": [],
+   "scope": [
+    "M6"
+   ],
+   "scope_note": "Semantic association; lexical, not a stem operation.",
+   "source_ref": {
+    "url": "https://www.learnarabiconline.com/verbal-paradigms/",
+    "section_heading": "Paradigm Specific Rules",
+    "table_locator": "Forms IX and XI",
+    "extraction_reference": "MIZAN_M5_Verbal_Pattern_Inventory_Reference.md section 8"
+   },
+   "status": {
+    "source": "verified_against_LAO",
+    "owner_scope": "not_assessed",
+    "teacher": "pending",
+    "transcription": "certain",
+    "engine": "not_implemented"
+   },
+   "unresolved": [
+    "The source names the two forms jointly (a family heading); IX and XI stay distinct records."
+   ]
+  },
+  {
+   "rule_id": "MR-DBL-01",
+   "arabic_name": null,
+   "english_name": "Doubled: identical vowelled radicals geminate after a vowelled letter",
+   "family": "doubled_geminate",
+   "kind": "alternation",
+   "description": "Two adjacent identical vowelled radicals geminate when the preceding letter is vowelled.",
+   "preconditions": [],
+   "affected_positions": [
+    "C2",
+    "C3"
+   ],
+   "underlying_form": null,
+   "resulting_form": null,
+   "required_environment": [],
+   "affected_pattern_ids": [],
+   "affected_stem_categories": [],
+   "related_root_classes": [
+    "RCL-DOUBLED"
+   ],
+   "operations": [],
+   "exceptions": [],
+   "ordering": {
+    "basis": "not_stated",
+    "depends_on": [],
+    "note": null
+   },
+   "examples": [],
+   "scope": [
+    "M5"
+   ],
+   "scope_note": "Stem-level.",
+   "source_ref": {
+    "url": "https://www.learnarabiconline.com/doubled-verbs/",
+    "section_heading": "Doubled verbs (owner-supplied summary)",
+    "table_locator": "Rule 01",
+    "extraction_reference": "Owner consolidation message, section 7 (article text not supplied to this work)"
+   },
+   "status": {
+    "source": "owner_summary_unchecked",
+    "owner_scope": "not_assessed",
+    "teacher": "pending",
+    "transcription": "uncertain",
+    "engine": "not_implemented"
+   },
+   "unresolved": [
+    "Only the owner's one-line summary is recorded; the article text was not supplied to this work. Preconditions, operations, environments, exceptions and examples are NOT extracted and are not invented."
+   ]
+  },
+  {
+   "rule_id": "MR-DBL-02",
+   "arabic_name": null,
+   "english_name": "Doubled: vowel transfer before gemination",
+   "family": "doubled_geminate",
+   "kind": "alternation",
+   "description": "When the preceding letter is unvowelled, the first duplicate's vowel transfers backwards before gemination.",
+   "preconditions": [],
+   "affected_positions": [
+    "C2",
+    "C3"
+   ],
+   "underlying_form": null,
+   "resulting_form": null,
+   "required_environment": [],
+   "affected_pattern_ids": [],
+   "affected_stem_categories": [],
+   "related_root_classes": [
+    "RCL-DOUBLED"
+   ],
+   "operations": [],
+   "exceptions": [],
+   "ordering": {
+    "basis": "stated_in_source_text",
+    "depends_on": [],
+    "note": "The summary states the vowel transfer comes before gemination."
+   },
+   "examples": [],
+   "scope": [
+    "M5"
+   ],
+   "scope_note": "Stem-level.",
+   "source_ref": {
+    "url": "https://www.learnarabiconline.com/doubled-verbs/",
+    "section_heading": "Doubled verbs (owner-supplied summary)",
+    "table_locator": "Rule 02",
+    "extraction_reference": "Owner consolidation message, section 7 (article text not supplied to this work)"
+   },
+   "status": {
+    "source": "owner_summary_unchecked",
+    "owner_scope": "not_assessed",
+    "teacher": "pending",
+    "transcription": "uncertain",
+    "engine": "not_implemented"
+   },
+   "unresolved": [
+    "Only the owner's one-line summary is recorded; the article text was not supplied to this work. Preconditions, operations, environments, exceptions and examples are NOT extracted and are not invented."
+   ]
+  },
+  {
+   "rule_id": "MR-DBL-03",
+   "arabic_name": null,
+   "english_name": "Doubled: perfect-tense exceptions and alternative forms",
+   "family": "doubled_geminate",
+   "kind": "alternation",
+   "description": "Perfect-tense exceptions and alternative forms.",
+   "preconditions": [],
+   "affected_positions": [],
+   "underlying_form": null,
+   "resulting_form": null,
+   "required_environment": [],
+   "affected_pattern_ids": [],
+   "affected_stem_categories": [],
+   "related_root_classes": [
+    "RCL-DOUBLED"
+   ],
+   "operations": [],
+   "exceptions": [],
+   "ordering": {
+    "basis": "not_stated",
+    "depends_on": [],
+    "note": null
+   },
+   "examples": [],
+   "scope": [
+    "M5",
+    "M7"
+   ],
+   "scope_note": "Stem-level exceptions with inflectional detail: M5 and M7.",
+   "source_ref": {
+    "url": "https://www.learnarabiconline.com/doubled-verbs/",
+    "section_heading": "Doubled verbs (owner-supplied summary)",
+    "table_locator": "Rule 03",
+    "extraction_reference": "Owner consolidation message, section 7 (article text not supplied to this work)"
+   },
+   "status": {
+    "source": "owner_summary_unchecked",
+    "owner_scope": "not_assessed",
+    "teacher": "pending",
+    "transcription": "uncertain",
+    "engine": "not_implemented"
+   },
+   "unresolved": [
+    "Only the owner's one-line summary is recorded; the article text was not supplied to this work. Preconditions, operations, environments, exceptions and examples are NOT extracted and are not invented."
+   ]
+  },
+  {
+   "rule_id": "MR-DBL-04",
+   "arabic_name": null,
+   "english_name": "Doubled: optional conversion of the second duplicate to ya",
+   "family": "doubled_geminate",
+   "kind": "alternation",
+   "description": "Optional conversion of the second duplicate to ya in certain cases.",
+   "preconditions": [],
+   "affected_positions": [
+    "C3"
+   ],
+   "underlying_form": null,
+   "resulting_form": null,
+   "required_environment": [],
+   "affected_pattern_ids": [],
+   "affected_stem_categories": [],
+   "related_root_classes": [
+    "RCL-DOUBLED"
+   ],
+   "operations": [],
+   "exceptions": [],
+   "ordering": {
+    "basis": "not_stated",
+    "depends_on": [],
+    "note": null
+   },
+   "examples": [],
+   "scope": [
+    "M5"
+   ],
+   "scope_note": "Stem-level.",
+   "source_ref": {
+    "url": "https://www.learnarabiconline.com/doubled-verbs/",
+    "section_heading": "Doubled verbs (owner-supplied summary)",
+    "table_locator": "Rule 04",
+    "extraction_reference": "Owner consolidation message, section 7 (article text not supplied to this work)"
+   },
+   "status": {
+    "source": "owner_summary_unchecked",
+    "owner_scope": "not_assessed",
+    "teacher": "pending",
+    "transcription": "uncertain",
+    "engine": "not_implemented"
+   },
+   "unresolved": [
+    "Only the owner's one-line summary is recorded; the article text was not supplied to this work. Preconditions, operations, environments, exceptions and examples are NOT extracted and are not invented."
+   ]
+  },
+  {
+   "rule_id": "MR-DBL-05",
+   "arabic_name": null,
+   "english_name": "Doubled: optional simplification in feminine plural imperfect forms",
+   "family": "doubled_geminate",
+   "kind": "alternation",
+   "description": "Optional simplification in feminine plural imperfect forms.",
+   "preconditions": [],
+   "affected_positions": [],
+   "underlying_form": null,
+   "resulting_form": null,
+   "required_environment": [],
+   "affected_pattern_ids": [],
+   "affected_stem_categories": [],
+   "related_root_classes": [
+    "RCL-DOUBLED"
+   ],
+   "operations": [],
+   "exceptions": [],
+   "ordering": {
+    "basis": "not_stated",
+    "depends_on": [],
+    "note": null
+   },
+   "examples": [],
+   "scope": [
+    "M7"
+   ],
+   "scope_note": "Inflectional (feminine plural / person forms): M7.",
+   "source_ref": {
+    "url": "https://www.learnarabiconline.com/doubled-verbs/",
+    "section_heading": "Doubled verbs (owner-supplied summary)",
+    "table_locator": "Rule 05",
+    "extraction_reference": "Owner consolidation message, section 7 (article text not supplied to this work)"
+   },
+   "status": {
+    "source": "owner_summary_unchecked",
+    "owner_scope": "not_assessed",
+    "teacher": "pending",
+    "transcription": "uncertain",
+    "engine": "not_implemented"
+   },
+   "unresolved": [
+    "Only the owner's one-line summary is recorded; the article text was not supplied to this work. Preconditions, operations, environments, exceptions and examples are NOT extracted and are not invented."
+   ]
+  },
+  {
+   "rule_id": "MR-DBL-06",
+   "arabic_name": null,
+   "english_name": "Doubled: duplicated radical is itself weak",
+   "family": "doubled_geminate",
+   "kind": "alternation",
+   "description": "Special behaviour when the duplicated radical is itself weak.",
+   "preconditions": [],
+   "affected_positions": [
+    "C2",
+    "C3"
+   ],
+   "underlying_form": null,
+   "resulting_form": null,
+   "required_environment": [],
+   "affected_pattern_ids": [],
+   "affected_stem_categories": [],
+   "related_root_classes": [
+    "RCL-DOUBLED",
+    "RCL-HOLLOW",
+    "RCL-DEFICIENT"
+   ],
+   "operations": [],
+   "exceptions": [],
+   "ordering": {
+    "basis": "not_stated",
+    "depends_on": [],
+    "note": null
+   },
+   "examples": [],
+   "scope": [
+    "M5"
+   ],
+   "scope_note": "Stem-level.",
+   "source_ref": {
+    "url": "https://www.learnarabiconline.com/doubled-verbs/",
+    "section_heading": "Doubled verbs (owner-supplied summary)",
+    "table_locator": "Rule 06",
+    "extraction_reference": "Owner consolidation message, section 7 (article text not supplied to this work)"
+   },
+   "status": {
+    "source": "owner_summary_unchecked",
+    "owner_scope": "not_assessed",
+    "teacher": "pending",
+    "transcription": "uncertain",
+    "engine": "not_implemented"
+   },
+   "unresolved": [
+    "Only the owner's one-line summary is recorded; the article text was not supplied to this work. Preconditions, operations, environments, exceptions and examples are NOT extracted and are not invented."
+   ]
+  },
+  {
+   "rule_id": "MR-DBL-07",
+   "arabic_name": null,
+   "english_name": "Doubled: unconditional gemination, unvowelled then vowelled duplicate",
+   "family": "doubled_geminate",
+   "kind": "alternation",
+   "description": "Unconditional gemination when the first duplicate is unvowelled and the second is vowelled.",
+   "preconditions": [],
+   "affected_positions": [
+    "C2",
+    "C3"
+   ],
+   "underlying_form": null,
+   "resulting_form": null,
+   "required_environment": [],
+   "affected_pattern_ids": [],
+   "affected_stem_categories": [],
+   "related_root_classes": [
+    "RCL-DOUBLED"
+   ],
+   "operations": [],
+   "exceptions": [],
+   "ordering": {
+    "basis": "not_stated",
+    "depends_on": [],
+    "note": null
+   },
+   "examples": [],
+   "scope": [
+    "M5"
+   ],
+   "scope_note": "Stem-level.",
+   "source_ref": {
+    "url": "https://www.learnarabiconline.com/doubled-verbs/",
+    "section_heading": "Doubled verbs (owner-supplied summary)",
+    "table_locator": "Rule 07",
+    "extraction_reference": "Owner consolidation message, section 7 (article text not supplied to this work)"
+   },
+   "status": {
+    "source": "owner_summary_unchecked",
+    "owner_scope": "not_assessed",
+    "teacher": "pending",
+    "transcription": "uncertain",
+    "engine": "not_implemented"
+   },
+   "unresolved": [
+    "Only the owner's one-line summary is recorded; the article text was not supplied to this work. Preconditions, operations, environments, exceptions and examples are NOT extracted and are not invented."
+   ]
+  },
+  {
+   "rule_id": "MR-DBL-08",
+   "arabic_name": null,
+   "english_name": "Doubled: jussive and imperative alternatives",
+   "family": "doubled_geminate",
+   "kind": "alternation",
+   "description": "Jussive and imperative alternatives, including the traditional variants described in the article.",
+   "preconditions": [],
+   "affected_positions": [],
+   "underlying_form": null,
+   "resulting_form": null,
+   "required_environment": [],
+   "affected_pattern_ids": [],
+   "affected_stem_categories": [],
+   "related_root_classes": [
+    "RCL-DOUBLED"
+   ],
+   "operations": [],
+   "exceptions": [],
+   "ordering": {
+    "basis": "not_stated",
+    "depends_on": [],
+    "note": null
+   },
+   "examples": [],
+   "scope": [
+    "M7"
+   ],
+   "scope_note": "Conjugational (mood and imperative inflection): primarily M7, per the owner.",
+   "source_ref": {
+    "url": "https://www.learnarabiconline.com/doubled-verbs/",
+    "section_heading": "Doubled verbs (owner-supplied summary)",
+    "table_locator": "Jussive and imperative alternatives",
+    "extraction_reference": "Owner consolidation message, section 7 (article text not supplied to this work)"
+   },
+   "status": {
+    "source": "owner_summary_unchecked",
+    "owner_scope": "not_assessed",
+    "teacher": "pending",
+    "transcription": "uncertain",
+    "engine": "not_implemented"
+   },
+   "unresolved": [
+    "Variants are not extracted: the article text was not supplied to this work."
+   ]
+  }
+ ]
+}

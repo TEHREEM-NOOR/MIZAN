@@ -27,3 +27,7 @@ backend/app/phonology holds sound data, queries and comparison; backend/app/know
 
 ## M4 syllable layer
 backend/app/syllable holds MSA phonotactics, syllabification, weight, clusters and stress (Ryding 2005 Ch. 2). It reads M3 sounds by id and never copies them. Frontend lab: frontend/src/features/syllable. See docs/m4-phonotactics-syllable-stress.md.
+
+
+
+backend/app/root_pattern holds the MSA root-and-pattern engine: classification, measure inventory, combination, derivation and recognition. Schemas: schemas/root_pattern*.py. Frontend: frontend/src/features/root-pattern. See docs/m5-root-pattern-morphology.md.

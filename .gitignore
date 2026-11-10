@@ -23,3 +23,7 @@ Thumbs.db
 # Editors
 .idea/
 audit-reports/
+
+# M5 inventory source and audit files
+mizan_m5_dump.txt
+lao-verbal-paradigms.html
