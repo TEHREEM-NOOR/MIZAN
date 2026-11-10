@@ -1,4 +1,5 @@
-﻿from fastapi import APIRouter
+﻿
+from fastapi import APIRouter
 
 from app.api.v1 import (
     allophones,
@@ -6,6 +7,7 @@ from app.api.v1 import (
     engines,
     health,
     knowledge,
+    lexicon,
     models,
     phonology,
     profiles,
@@ -26,4 +28,4 @@ api_router.include_router(contrasts.router)
 api_router.include_router(knowledge.router)
 api_router.include_router(syllable.router)
 api_router.include_router(root_pattern.router)
-
+api_router.include_router(lexicon.router)
