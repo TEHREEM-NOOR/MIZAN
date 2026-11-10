@@ -96,15 +96,46 @@ Owner decision 2026-11-09: "MSA" = Modern Standard Arabic, the only profile in M
 <!-- m5-inventory-consolidation -->
 - [x] M5 inventory consolidation (Learn Arabic Online): 44 pattern records, 8 root classes, 32 rule records as separate reference data (backend/app/root_pattern/reference/). Merged in 45c52a6. Teacher verification pending. Spec: docs/specs/m5-inventory-consolidation.md.
 
-## Milestone 6: Lexical/Stem-Based Morphology Lab
+## Milestone 6: Lexical/Stem-Based Morphology Lab (branch feature/m6-lexical-stem-morphology)
 
-Scope: Modern Standard Arabic (MSA). Sources: Soudi et al. (2007) Ch. 6 (Cavalli-Sforza & Soudi) and Ch. 7 (Dichy & Farghaly).
-Research and architecture only for T01; no engine, DB migrations, or frontend implementation.
+Scope: Modern Standard Arabic (MSA) only. Sources: Soudi et al. (2007) Ch. 6 (Cavalli-Sforza & Soudi) and Ch. 7 (Dichy & Farghaly). Spec and implementation reports: docs/specs/m6-lexical-stem-morphology.md.
 
-- [x] M6-T01 Linguistic research, requirements and architecture (specification delivered in docs/specs/m6-lexical-stem-morphology.md; reviewed and approved by owner with supervisory corrections).
-- [x] M6-T02 Data model, schemas, and provenance foundation (schemas implemented in backend/app/schemas/lexicon.py; initial verified MSA reference dataset of 16 entries and 5 WFG rules in backend/app/lexicon/reference/data.py; 29 unit tests in backend/tests/test_lexicon_schemas.py; all supervisor corrections incorporated).
-- [x] M6-T03 Stem-level morphophonology and Word-Formatives Grammar engine (implemented in backend/app/lexicon/ with lookup, hollow 4-class syncretism, Form I apophony, WFG rule evaluator, and StemEngine; 23 targeted engine tests in backend/tests/test_lexicon_engine.py; 52 M6 tests passing; full backend suite 1,092 tests passing inside Docker).
-- [ ] M6-T04 Backend API, query service, and M7 export interface
-- [ ] M6-T05 Frontend Lexical Lab, regression testing, and release verification
+Evidence labels used below:
+- [verified 2026-11-10]: run in the project's Docker environment during M6-T05 and the output reviewed.
+- [owner-reported]: manual confirmation by the project owner (no automated test).
 
-Next authorized task: none (waiting for owner and ChatGPT supervisory review of M6-T03).
+Linguistic verification: all M6 content is source-checked against Soudi et al. (2007) at most. Teacher verification is PENDING for every task. "Source-supported" and "source-checked" are not equivalent to teacher-verified.
+
+- [x] **M6-T01 Research, Requirements and Architecture.** Status: complete, approved by owner with supervisory corrections.
+  - Deliverables: research report (10 questions), requirements (FR/LR/NFR), proposed data model, M5/M6/M7 boundaries, source register, unresolved linguistic questions.
+  - Files: docs/specs/m6-lexical-stem-morphology.md (sections 1-9).
+  - Test evidence: not applicable (documentation only).
+  - Limitations: proposal schemas and module layout in sections 3-4 differ from the implementation; see section 17 of the spec.
+  - Linguistic verification: source-checked; teacher verification pending.
+- [x] **M6-T02 Lexical Database and Data Model.** Status: complete.
+  - Deliverables: LexicalEntry, StoredStem (stored_stem / attested_variant / computed_variant), CompoundInfo, WordSpecifiers, LexicalRelation, WFGRuleRecord, StemPackage; 16 reference entries and 5 WFG rules.
+  - Files: backend/app/schemas/lexicon.py, backend/app/lexicon/reference/data.py, backend/tests/test_lexicon_schemas.py.
+  - Test evidence: 29 schema tests per the T02 record; part of the 52 lexicon-named tests that passed [verified 2026-11-10].
+  - Limitations: 16-entry seed dataset only; no database persistence (in-memory repository).
+  - Linguistic verification: source-checked; teacher verification pending.
+- [x] **M6-T03 Stem-Based Morphology Engine.** Status: complete.
+  - Deliverables: LexicalRepository, hollow-verb stem selection (4 classes, syncretism, Rule of Referral), Form I imperfective stem from a stored vowel, WFG evaluator (5 rules), StemEngine, engine schemas.
+  - Files: backend/app/lexicon/ (engine.py, selection.py, hollow.py, apophony.py, wfg.py, lookup.py, errors.py), backend/app/schemas/lexicon_engine.py, backend/tests/test_lexicon_engine.py.
+  - Test evidence: 23 engine tests per the T03 record; `pytest -k lexicon` = 52 passed (29 schema + 23 engine) [verified 2026-11-10].
+  - Limitations: sound and hollow Form I scope only; no full paradigm generation; no doubly weak, geminate or hamzated handling beyond stored stems.
+  - Linguistic verification: source-checked; teacher verification pending.
+- [x] **M6-T04 Backend API and Frontend Lab.** Status: complete.
+  - Deliverables: 4 endpoints under /api/v1/lexicon (entries, entries/{entry_id}, stems/resolve, wfg/rules); Lexicon Lab (entry listing, entry detail, stem resolver, WFG rules panel, provenance view, Arabic text component); module registered as `lexicon` ("in-development").
+  - Files: backend/app/api/v1/lexicon.py, backend/app/api/v1/router.py, frontend/src/features/lexicon/*, frontend/src/services/lexicon.ts, frontend/src/hooks/useLexicon.ts, frontend/src/features/ModulePage.tsx, frontend/src/app/modules.ts.
+  - Test evidence: API check via TestClient inside the backend container (list 200/16 entries; get 200; unknown 404; bad POS 422; resolve 200; unknown entry 400; extra field 422; bad role 422; empty body 422; WFG 200/5 rules; 4 routes registered) [verified 2026-11-10]. Frontend: 24 test files, 156 tests passed [verified 2026-11-10]. Lab behaviour confirmed manually [owner-reported].
+  - Limitations: see section 14 of the spec (all resolve errors return 400; no browser automation tests).
+  - Linguistic verification: not applicable to the UI; it displays source-checked data.
+- [x] **M6-T05 Final Verification, Documentation Finalization and Release Readiness.** Status: complete.
+  - Deliverables: progress tracker reconciliation; spec sections 12-17 (API contracts, frontend lab, verification record, limitations, M5/M6/M7/M9 boundaries, M7 handover, corrections).
+  - Files: docs/progress.md, docs/specs/m6-lexical-stem-morphology.md.
+  - Test evidence [verified 2026-11-10]: backend 1,092 passed, 1 warning (starlette/anyio deprecation), 30.64 s; frontend 24 files / 156 tests passed; `tsc -b` exit 0; `npm run lint` exit 0; `npm run build` succeeded (exit 0).
+  - Linguistic verification: teacher verification pending.
+
+M6 status: complete. All release-readiness checks passed on 2026-11-10 (backend regression, frontend tests, TypeScript, lint, production build). Teacher verification debt remains open. No code was changed in M6-T05; only the two documentation files were modified and nothing was committed.
+
+Next authorized task: none (waiting for owner approval to begin M7). M7 is not started.

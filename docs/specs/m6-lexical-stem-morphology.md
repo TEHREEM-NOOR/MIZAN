@@ -4,7 +4,7 @@
 > *Tagline: Understanding Arabic Through Linguistic Structure and Computation.*  
 > **Milestone**: M6 — Lexical/Stem-Based Morphology Lab  
 > **Task**: M6-T01 — Linguistic Research, Requirements and Architecture  
-> **Status**: COMPLETED SPECIFICATION — Awaiting Owner & Supervisory Review  
+> **Status**: IMPLEMENTED AND DOCUMENTED — Approved; implemented in M6-T02 to M6-T04; finalized in M6-T05 (see section 13)  
 > **Variety**: Modern Standard Arabic (MSA)  
 > **Design Stance**: Research & Architecture only. No engine or frontend implementation. No M5 modifications.
 
@@ -943,3 +943,101 @@ Task **M6-T03: Stem-Based Morphology Engine** was implemented and verified with 
 - **Full Backend Regression Suite**: 1,092 passed in 25.08s (all milestones M1–M6 passing).
 
 
+## 12. M6-T04 Implementation Report: Backend API and Frontend Lexicon Lab
+
+### 12.1 Backend API (`backend/app/api/v1/lexicon.py`, registered in `router.py`)
+
+All routes are under `/api/v1/lexicon`. The repository and engine are module-level singletons (in-memory, deterministic).
+
+| Endpoint | Purpose | Success | Failure behaviour |
+|---|---|---|---|
+| `GET /entries` | List entries; optional filters `lemma`, `unvocalized_lemma`, `pos`, `stem_category` | 200, list of `LexicalEntry` (16 in the seed dataset) | Invalid `pos` or `stem_category` value: 422 |
+| `GET /entries/{entry_id}` | One entry with stems, specifiers, provenance | 200, `LexicalEntry` | Unknown id: 404, "Lexical entry not found" |
+| `POST /stems/resolve` | Select or compute a stem and evaluate WFG rules | 200, `EngineStemResult` | Unknown entry or any engine error: 400 with message; unknown field, bad enum or missing `entry_id`: 422 |
+| `GET /wfg/rules` | Inspect Word-Formatives Grammar rule records | 200, list of `WFGRuleRecord` (5) | none expected |
+
+Errors use the shared envelope `{"error": {"code", "message", "details"}}` from `app/core/errors.py`. Responses are UTF-8 JSON and Arabic lemmas and stems are returned with diacritics intact.
+
+### 12.2 Request and result contracts (`backend/app/schemas/lexicon_engine.py`)
+
+`StemSelectionRequest` (strict; extra fields rejected): `entry_id` (required); `target_role`; verbal parameters `aspect` (perfective, imperfective, imperative), `voice` (default active), `person` (1, 2, 3), `number`, `gender`; nominal parameters `prefer_broken_plural` (default true), `preference_rank` (1-10); context `proclitics`, `enclitics`; policy `allow_computed_variant` (default true), `strict_wfg` (default false; true raises on WFG violation).
+
+`EngineStemResult`: `success`, `package` (StemPackage or null), `selected_stem` (StoredStem or null), `operation_record`, `wfg_results`, `issues`.
+
+`StemOperationRecord` audit trail: `operation_type` (stored_stem_retrieval, broken_plural_selection, hollow_verb_stem_selection, hollow_verb_computed_variant, form_1_apophonic_generation, default_base_selection), `is_stored`, `source_stem_form`, `output_stem_form`, `applied_rule`, `allomorph_alternatives`, `citation`.
+
+`WFGEvaluationResult`: `rule_id`, `operator`, `is_applicable`, `status` (satisfied, violated, not_applicable), `rationale`, `citation`.
+
+### 12.3 Frontend Lexicon Lab (`frontend/src/features/lexicon/`)
+
+Registered as module `lexicon` (number 6, "Lexical Morphology Lab", status "in-development") and routed through `ModulePage.tsx`. Components: `LexiconPage` (entry listing and filters), `EntryDetail`, `StemResolver`, `WfgRulesPanel`, `ProvenanceView`, `ArabicText` (RTL Arabic rendering), `labels.ts` (display labels). Data access: `services/lexicon.ts` and `hooks/useLexicon.ts`. Tests: `LexiconPage.test.tsx`, `services/lexicon.test.ts`. The owner confirmed the lab working manually; no automated browser test exists.
+
+## 13. M6-T05 Final Verification Record
+
+M6-T05 re-ran the full verification in the project's Docker environment on 2026-11-10. No code or tests were changed; only documentation was edited.
+
+| Check | Result | Evidence type |
+|---|---|---|
+| Backend full suite (`pytest -q`) | 1,092 passed, 1 warning (starlette/anyio deprecation), 30.64 s | verified 2026-11-10 |
+| Lexicon tests (`pytest -q -k lexicon`) | 52 passed, 1,040 deselected (29 schema + 23 engine per the T02/T03 records) | verified 2026-11-10 |
+| API route registration and behaviour | 4 routes; status codes as in 12.1 (TestClient check inside the backend container) | verified 2026-11-10 |
+| Frontend tests (`npm test`) | 24 files, 156 tests passed | verified 2026-11-10 |
+| TypeScript (`tsc -b`) | exit 0 | verified 2026-11-10 |
+| Lint (`npm run lint`) | exit 0 | verified 2026-11-10 |
+| Production build (`npm run build`) | succeeded, exit 0 | verified 2026-11-10 |
+| Frontend lab behaviour in a browser | working | owner confirmed manually; no automated browser test |
+| M5 regression | covered by the 1,092-test backend run; M5 code was not modified by M6 | verified 2026-11-10 |
+| Git state | only docs/progress.md and docs/specs/m6-lexical-stem-morphology.md modified; nothing committed | verified 2026-11-10 |
+| Teacher verification | pending | open debt |
+
+Informational notices in the runs (not failures): one backend deprecation warning; a Vitest jsdom performance hint; a Vite plugin-timing notice during the build.
+## 14. Known Limitations and Deferred Capabilities
+
+Implemented: lexical repository, stem selection, hollow-verb stems (4 classes), Form I imperfective stem from a stored vowel, 5 WFG rules, StemPackage export, API and lab.
+
+Not implemented or deferred:
+- Full inflection, paradigms, clitic attachment and morphophonology of affixes (M7).
+- Generating all possible Arabic forms; M6 only serves attested, stored entries (LR-05).
+- Replacing M5 root-and-pattern analysis; M6 only links to M5 roots and measures.
+- Dataset beyond 16 entries; no external resources (CAMeL Morph, Arramooz, Qutrub, Arabic Stopwords) are integrated.
+- Database persistence; the repository is in-memory.
+- Browser/end-to-end automated tests.
+- A dedicated backend test file for the lexicon API endpoints: none exists. Endpoint behaviour was checked on 2026-11-10 with a TestClient script run inside the backend container and is not a saved regression test.
+- Classical, Quranic and dialectal profiles; MSA only.
+- Doubly weak, geminate and hamzated verb handling beyond stored stems.
+
+Verification status: M6 data is source-checked against Soudi et al. (2007) only. Teacher verification is pending. "Source-supported" and "source-checked" are not equivalent to teacher-verified. External lexical resources must not become MIZAN's own verified knowledge without verification. Type 2 entries are independently representable without roots or M5 derivation (LR-04).
+
+Known code-level observations (no change made in T05):
+- `resolve_stem` converts every exception to HTTP 400; its docstring mentions 500 for unexpected errors, which the code does not do.
+- A comment in `api/v1/lexicon.py` says the repository is instantiated per request; it is a module-level singleton.
+- The comment in `frontend/src/app/modules.ts` says "nothing is implemented yet", which is outdated; the `status` field is authoritative.
+
+## 15. M5, M6, M7 and M9 Responsibilities
+
+- **M5 Root-and-Pattern Engine:** abstract roots, measures and non-concatenative combination. No part of speech, gender or inflection.
+- **M6 Lexical Morphology Lab:** attested lexical entries, stored stems and allostems, compounds, w-specifiers, stem-level selection. Supplies a StemPackage. No inflection.
+- **M7 Inflectional Morphology Engine (التصريف):** consumes StemPackage and performs affixation and inflection.
+- **M9 Arabic Word Analyzer and Generator:** user-facing analysis and generation across the engines; it consumes M5, M6 and M7 and must not reimplement them.
+
+## 16. M6-to-M7 Handover
+
+M7 title: Inflectional Morphology Engine, المورفولوجيا التصريفية.
+
+Proposed M7 responsibilities: nominal and verbal inflection; person, number, gender; tense and aspect; mood and voice; case and state; agreement; affixation and clitics; morphophonological changes; weak, hollow, geminate and hamzated verb inflection.
+
+Integration boundary:
+- M7 requests a stem by calling the M6 engine (`StemSelectionRequest`, via `POST /stems/resolve` or the `StemEngine`) and consumes the `StemPackage` in `EngineStemResult.package`.
+- Fields confirmed in the captured API output: `entry_id`, `lemma`, `selected_stem`, `stem_role`, `pos`, `declension`, `plural_strategy`, `transitivity`, `admits_passive`, `admits_sound_plural`. The captured output was truncated; the authoritative field list, types and optionality are in `backend/app/schemas/lexicon.py`. Nominal fields are null for verbs and verbal fields are null for nouns.
+- `package` may be null when `success` is false; M7 must check `success` and `issues`.
+- `wfg_results` and `operation_record` provide the audit trail for stem choice and rule status.
+- The StemPackage schema was not changed in T05 and no defect was found in it.
+
+M7 must not duplicate the M5 engine, the M6 repository or entry database, or M6 stem-selection logic. Outside M6: affix selection, clitic attachment, paradigm generation, case and state endings.
+
+## 17. Corrections to Earlier Sections
+
+- Section 3 proposes `StemSlot` and `stem_slot`; the implementation uses `StemRole` and `stem_role` (see `StemSelectionRequest.target_role` and the StemPackage output).
+- Section 4.1 proposes `repository/`, `morphophonology/`, `grammar_lexis/` and `services/exporter.py`. The implementation is flat: `lexicon/{engine,selection,hollow,apophony,wfg,lookup,errors}.py` and `lexicon/reference/data.py`. There is no separate exporter; the M7 handoff is the StemPackage in the engine result.
+- Section 10.1 states 22 schema tests while section 11.2 states 29; 29 is the later figure.
+- Section 11 reports 52 M6 tests (23 engine + 29 schema). This was confirmed on 2026-11-10 by `pytest -k lexicon` (52 passed). An earlier captured run showed 63 tests under a different, unrecorded selector that also matched some M5 test files; that figure is not used.
