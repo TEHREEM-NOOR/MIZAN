@@ -296,3 +296,235 @@ def map_m6_person_to_canonical(person: str) -> Person:
             f"Unsupported M6 person value: {person!r}. "
             "Expected '1', '2', or '3'."
         ) from exc
+
+
+
+# ---------------------------------------------------------------------------
+# MSA verbal paradigm and grammatical slots
+# ---------------------------------------------------------------------------
+
+VerbalSlotId = Literal[
+    "third_singular_masculine",
+    "third_singular_feminine",
+    "third_dual_masculine",
+    "third_dual_feminine",
+    "third_plural_masculine",
+    "third_plural_feminine",
+    "second_singular_masculine",
+    "second_singular_feminine",
+    "second_dual_shared",
+    "second_plural_masculine",
+    "second_plural_feminine",
+    "first_singular_shared",
+    "first_plural_shared",
+]
+
+
+# Each identifier maps to one canonical grammatical feature tuple.
+# None represents a genuinely shared-gender slot, not missing information.
+_VERBAL_SLOT_FEATURES: dict[
+    VerbalSlotId,
+    tuple[Person, Number, Gender | None],
+] = {
+    "third_singular_masculine": ("third", "singular", "masculine"),
+    "third_singular_feminine": ("third", "singular", "feminine"),
+    "third_dual_masculine": ("third", "dual", "masculine"),
+    "third_dual_feminine": ("third", "dual", "feminine"),
+    "third_plural_masculine": ("third", "plural", "masculine"),
+    "third_plural_feminine": ("third", "plural", "feminine"),
+    "second_singular_masculine": ("second", "singular", "masculine"),
+    "second_singular_feminine": ("second", "singular", "feminine"),
+    "second_dual_shared": ("second", "dual", None),
+    "second_plural_masculine": ("second", "plural", "masculine"),
+    "second_plural_feminine": ("second", "plural", "feminine"),
+    "first_singular_shared": ("first", "singular", None),
+    "first_plural_shared": ("first", "plural", None),
+}
+
+
+class VerbalParadigmSlot(StrictModel):
+    """One grammatical slot in the initial MSA verbal paradigm.
+
+    Slots describe grammatical distinctions independently of the
+    surface realization rules used for a particular aspect or voice.
+    """
+
+    slot_id: VerbalSlotId
+    person: Person
+    number: Number
+    gender: Gender | None = None
+    imperative_eligible: bool = False
+
+    @model_validator(mode="after")
+    def validate_slot_definition(self):
+        expected = _VERBAL_SLOT_FEATURES[self.slot_id]
+        actual = (self.person, self.number, self.gender)
+
+        if actual != expected:
+            raise ValueError(
+                f"Slot '{self.slot_id}' requires features {expected}; "
+                f"received {actual}."
+            )
+
+        expected_imperative_eligibility = self.person == "second"
+        if self.imperative_eligible != expected_imperative_eligibility:
+            raise ValueError(
+                "Only second-person verbal slots are imperative-eligible."
+            )
+
+        return self
+
+
+# Stable ordering: third person, second person, first person.
+# The ordering is an inventory convention, not a claim about frequency.
+VERBAL_PARADIGM_SLOTS: tuple[VerbalParadigmSlot, ...] = tuple(
+    VerbalParadigmSlot(
+        slot_id=slot_id,
+        person=features[0],
+        number=features[1],
+        gender=features[2],
+        imperative_eligible=(features[0] == "second"),
+    )
+    for slot_id, features in _VERBAL_SLOT_FEATURES.items()
+)
+
+
+IMPERATIVE_SLOT_IDS: tuple[VerbalSlotId, ...] = (
+    "second_singular_masculine",
+    "second_singular_feminine",
+    "second_dual_shared",
+    "second_plural_masculine",
+    "second_plural_feminine",
+)
+
+
+def get_verbal_paradigm_slot(
+    slot_id: VerbalSlotId,
+) -> VerbalParadigmSlot:
+    """Return a validated slot definition by its stable identifier."""
+
+    for slot in VERBAL_PARADIGM_SLOTS:
+        if slot.slot_id == slot_id:
+            return slot
+
+    # The Literal type prevents ordinary invalid calls. This guard also
+    # protects callers that bypass static type checking.
+    raise ValueError(f"Unknown MSA verbal paradigm slot: {slot_id!r}")
+
+
+def get_imperative_paradigm_slots() -> tuple[VerbalParadigmSlot, ...]:
+    """Return the five second-person slots eligible for imperative forms."""
+
+    return tuple(
+        get_verbal_paradigm_slot(slot_id)
+        for slot_id in IMPERATIVE_SLOT_IDS
+    )
+
+# ---------------------------------------------------------------------------
+# MSA verbal paradigm and grammatical slots
+# ---------------------------------------------------------------------------
+
+VerbalSlotId = Literal[
+    "third_singular_masculine",
+    "third_singular_feminine",
+    "third_dual_masculine",
+    "third_dual_feminine",
+    "third_plural_masculine",
+    "third_plural_feminine",
+    "second_singular_masculine",
+    "second_singular_feminine",
+    "second_dual_shared",
+    "second_plural_masculine",
+    "second_plural_feminine",
+    "first_singular_shared",
+    "first_plural_shared",
+]
+
+_VERBAL_SLOT_FEATURES: dict[
+    VerbalSlotId,
+    tuple[Person, Number, Gender | None],
+] = {
+    "third_singular_masculine": ("third", "singular", "masculine"),
+    "third_singular_feminine": ("third", "singular", "feminine"),
+    "third_dual_masculine": ("third", "dual", "masculine"),
+    "third_dual_feminine": ("third", "dual", "feminine"),
+    "third_plural_masculine": ("third", "plural", "masculine"),
+    "third_plural_feminine": ("third", "plural", "feminine"),
+    "second_singular_masculine": ("second", "singular", "masculine"),
+    "second_singular_feminine": ("second", "singular", "feminine"),
+    "second_dual_shared": ("second", "dual", None),
+    "second_plural_masculine": ("second", "plural", "masculine"),
+    "second_plural_feminine": ("second", "plural", "feminine"),
+    "first_singular_shared": ("first", "singular", None),
+    "first_plural_shared": ("first", "plural", None),
+}
+
+
+class VerbalParadigmSlot(StrictModel):
+    """One grammatical slot in the initial MSA verbal paradigm."""
+
+    slot_id: VerbalSlotId
+    person: Person
+    number: Number
+    gender: Gender | None = None
+    imperative_eligible: bool = False
+
+    @model_validator(mode="after")
+    def validate_slot_definition(self):
+        expected = _VERBAL_SLOT_FEATURES[self.slot_id]
+        actual = (self.person, self.number, self.gender)
+
+        if actual != expected:
+            raise ValueError(
+                f"Slot '{self.slot_id}' requires features {expected}; "
+                f"received {actual}."
+            )
+
+        if self.imperative_eligible != (self.person == "second"):
+            raise ValueError(
+                "Only second-person verbal slots are imperative-eligible."
+            )
+
+        return self
+
+
+VERBAL_PARADIGM_SLOTS: tuple[VerbalParadigmSlot, ...] = tuple(
+    VerbalParadigmSlot(
+        slot_id=slot_id,
+        person=features[0],
+        number=features[1],
+        gender=features[2],
+        imperative_eligible=(features[0] == "second"),
+    )
+    for slot_id, features in _VERBAL_SLOT_FEATURES.items()
+)
+
+
+IMPERATIVE_SLOT_IDS: tuple[VerbalSlotId, ...] = (
+    "second_singular_masculine",
+    "second_singular_feminine",
+    "second_dual_shared",
+    "second_plural_masculine",
+    "second_plural_feminine",
+)
+
+
+def get_verbal_paradigm_slot(
+    slot_id: VerbalSlotId,
+) -> VerbalParadigmSlot:
+    """Return a validated slot definition by its stable identifier."""
+
+    for slot in VERBAL_PARADIGM_SLOTS:
+        if slot.slot_id == slot_id:
+            return slot
+
+    raise ValueError(f"Unknown MSA verbal paradigm slot: {slot_id!r}")
+
+
+def get_imperative_paradigm_slots() -> tuple[VerbalParadigmSlot, ...]:
+    """Return the five second-person slots eligible for imperative forms."""
+
+    return tuple(
+        get_verbal_paradigm_slot(slot_id)
+        for slot_id in IMPERATIVE_SLOT_IDS
+    )

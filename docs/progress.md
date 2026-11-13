@@ -332,3 +332,45 @@ Key approved design decisions:
 **Next authorized implementation phase**
 - Phase 4.2 — Verbal Inflection Engine.
 - The historical audit's deferred-work entries are superseded where this implementation record establishes subsequent approval or completion.
+
+
+### M7 Implementation — Phase 4.2: Verbal Inflection Engine
+
+**Status: Completed and regression-tested — 2026-11-13**
+
+- [x] Task 1.1: Inflection Domain Foundation.
+- [x] Task 1.2: Verbal Paradigm and Slot Model.
+- [x] Task 1.3: Perfective Realization.
+- [x] Task 1.4: Imperfective Realization.
+- [x] Task 1.5: Imperative Realization.
+- [x] Task 1.6: Verbal Voice and Grammatical Validation.
+- [x] Task 1.7: Verbal Paradigm Regression and Acceptance.
+
+**Verification evidence**
+- Validation tests: 22 passed.
+- Perfective, imperfective and imperative realization tests: 127 passed.
+- Schema tests: 10 passed.
+- Full backend regression: 1,272 passed, 1 existing deprecation warning.
+- Executed inside Docker container `mizan-backend`.
+- No test failures.
+
+**Implementation files**
+- `backend/app/inflection/verbal.py`
+- `backend/app/inflection/validation.py`
+- `backend/app/schemas/inflection.py`
+
+**Test files**
+- `backend/tests/test_perfective_realization.py`
+- `backend/tests/test_imperfective_realization.py`
+- `backend/tests/test_imperative_realization.py`
+- `backend/tests/test_inflection_validation.py`
+- `backend/tests/test_inflection_schemas.py`
+
+**Scope limitations**
+- Passive lexical eligibility is validated, but passive morphological realization is not implemented.
+- Nominal realization remains future work.
+- Full M6-to-M7 engine orchestration and M7-to-M9 integration remain future work.
+- Weak-final and geminate realization limitations remain documented.
+- No database migration or frontend implementation was introduced.
+
+**Next phase:** Nominal Inflection Engine planning and implementation authorization.
